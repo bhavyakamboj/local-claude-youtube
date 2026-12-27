@@ -1,0 +1,393 @@
+# Structured benchmarks for the claude-youtube skill.
+# Single source of truth: every number here also exists in the matching
+# references/<domain>/<topic>.md file (which carries full source context).
+# Load the atomic topic file when you need the reasoning; grep this file
+# when you only need the number. `[2025]` tags mark 2024-2025-era data.
+
+meta:
+  baseline_audit: "Dec 2026 (skill baseline 6b4b9d9)"
+  sources:
+    focus-digital-dec-2025: "Focus Digital (single-agency report), December 2025 [2025]"
+    retention-rabbit: "Retention Rabbit, 150M+ minutes of retention data analyzed"
+    vidiq-5m: "vidIQ, 5.08M channels analyzed"
+    backlinko-2025: "Backlinko 2025"
+    backlinko: "Backlinko"
+    hubspot: "HubSpot"
+    brightedge: "BrightEdge, mid-2025"
+    wistia: "Wistia"
+    adobe: "Adobe tutorial studies"
+    air-media-tech: "AIR Media-Tech, 5 documented energy patterns"
+    tenxcreator: "10xCreator, 3M+ videos analyzed"
+    vidai: "vidIQ"
+    ampf-fire: "AmpiFire"
+    creator-academy: "YouTube Creator Academy"
+    jidigital: "JI Digital 20-point channel audit"
+    beaupre: "Beaupre, January 2025"
+    tubefilter: "Tubefilter/Digital i, Feb 2025"
+    mrbeast: "MrBeast methodology (validated at 100M+ views/video scale)"
+    edelman: "Edelman [2025]"
+
+ctr:
+  by_niche:  # [2025] focus-digital-dec-2025 -> references/thumbnail/ctr-benchmarks.md
+    gaming: "8.5%"
+    health_fitness: "8.0%"
+    tech_reviews: "7.5%"
+    beauty_fashion: "6.5%"
+    entertainment: "6.0%"
+    finance_business: "5.5%"
+    education: "4.5%"
+  by_traffic_source:  # [2025] focus-digital-dec-2025 -> references/algorithm/ctr-benchmarks.md
+    search: "12.5%"
+    suggested: "9.5%"
+    browse: "3.5%"
+    external: "2.8%"
+  performance_tiers:  # -> references/algorithm/ctr-benchmarks.md
+    below_3pct: "fix needed"
+    "4-6%": "average"
+    "7-10%": "good"
+    "10%+": "exceptional"
+  lifecycle:  # -> references/thumbnail/ctr-benchmarks.md
+    peak: "first 24 hours (warm/subscribed audience)"
+    sustained_healthy: "4-8% across expanding reach"
+    expansion_behavior: "CTR naturally drops as reach reaches colder audiences; expected"
+  mobile: "70%+ of views come from mobile devices"
+
+retention:
+  avd:  # retention-rabbit -> references/algorithm/avd-weights.md
+    average_avd: "23.7%"
+    videos_above_50pct_avd: "16.8%"
+    deprioritized_below: "40% AVD"
+    recommendation_multiplier: "50%+ AVD = 3x more likely to be recommended"
+    above_40pct_beats: "83% of channels"
+  platform_avg_retention: "~30% (education how-tos average 42.1%, highest of any format)"
+  hook_benchmarks:  # -> references/scripting/retention-benchmarks.md
+    lost_first_10s: "20%"
+    lost_first_60s: "55%"
+    value_prop_in_15s: "+18% retention at 1-minute mark"
+    failing: "retention at 10-15s below 50% = hook failing"
+    solid: "retention at 30s 70%+"
+    exceptional: "retention at 30s 80%+"
+  pattern_interrupts:  # -> references/scripting/retention-patterns.md
+    first_5s: "+23% retention"
+    re_engagement_at_dropoff: "15-22% (Wistia)"
+    adobe_tutorial_completion: "+43% completion"
+  suspension_bridge: "68% higher completion (open-loop scripting)"
+  sawtooth: "43% higher completion (pattern interrupts)"
+  ai_narration: "-70% retention vs human-fronted content"
+  captions: "+12% watch time with captions enabled"
+
+promotion_thresholds:  # -> references/algorithm/promotion-cadence.md
+  above_channel_avg_15pct: "2.3x more algorithmic promotion"
+  ten_pp_retention_gain: "25%+ impression increase"
+  comment_replies: "50+ replies within 2h = 15-20% higher reach"
+
+impressions_funnel:  # -> references/analytics/impressions-funnel.md
+  launch_warm_audience: "12%+ CTR normal for initial push"
+  expansion: "natural CTR drop as impressions scale to cold audience"
+  sustained_healthy: "4-8% CTR"
+
+video_length:  # -> references/scripting/retention-patterns.md
+  peak_retention_band: "5-10 min = 31.5% retention"
+  shorts_share_of_views: "75% of platform views"
+  long_form_watch_time: "20+ min videos capture 57% of total watch time"
+  midroll_threshold: "8 min unlocks mid-roll ads = ~50% revenue increase"
+  optimal_by_format:
+    tutorials: "7-15 min"
+    entertainment_vlogs: "8-12 min"
+    educational: "15-25 min"
+    gaming_edited: "10-20 min"
+    product_reviews: "8-15 min"
+    podcasts: "30-90 min"
+    shorts: "15-30s"
+
+cadence:  # vidiq-5m -> references/algorithm/promotion-cadence.md
+  twelve_plus_per_month: "8x faster view growth, 3x subscriber growth"
+  consistency: "regular schedule beats sporadic bursts"
+  notification_cap: "max 3 subscriber notifications per 24 hours"
+
+shorts:  # -> references/shorts/*.md
+  signal_hierarchy:  # -> references/shorts/algorithm-funnel.md
+    completion: "70%+ = aggressive promotion (90%+ exceptional)"
+    viewed_vs_swiped: "75%+ good; below 50% = broken hook; below 60% = test new opening"
+    loops: "avg % viewed >100% = loops (viral quality); heavily weighted"
+  format:  # -> references/shorts/format-specs.md
+    max_length: "3 min (Oct 2024)"
+    sweet_spot: "15-60 seconds"
+    bimodal_peaks: "13s (completion) or 60s (revenue); 35B-views study"
+    dead_zone: "30-45s (lower completion AND lower RPM than either extreme)"
+    quick_tips: "15-20s at 85-95% completion"
+    hook_window: "first 1-3 seconds; visual change every 3 seconds"
+  view_counting:  # [2025] Mar 2025 -> references/shorts/algorithm-funnel.md
+    rule: "any playback = 1 view; loops count as additional views"
+    inflation: "total views inflated ~30% vs pre-March 2025; use Engaged Views"
+  freshness: "[2025] Sep 2025: Shorts older than ~28-30 days deprioritized"
+  rpm:  # -> references/monetization/revenue-streams.md
+    typical: "$0.01-$0.07 per 1K views"
+    finance: "up to $0.30"
+    per_1m_views: "~$10-$70 (finance up to $300)"
+    revenue_share: "creator keeps 45%; 1 music track halves share; 2 tracks = 33%"
+    ad_revenue_share: "[2025] Shorts = 22% of YouTube total ad revenue (up from 15% in 2024); vidIQ: 150% RPM increase in 2025"
+  long_form_bridge:
+    audience_overlap: "~10%"
+    related_video_conversion: "<1%"
+    growth_boost_both: "40-60% faster with long-form + Shorts"
+    clip_structure: "Hook-value bomb-CTA = 74% better than continuous clips"
+
+cpm_rpm:  # [2025] -> references/analytics/rpm-cpm.md, references/monetization/rpm-cpm.md
+  cpm_by_niche:  # advertiser cost per 1K ad impressions
+    finance_investing: "$12-$16"
+    tech_saas: "$8-$14"
+    business_education: "$5-$12"
+    health: "$4-$8"
+    gaming: "$1-$4"
+  rpm_by_niche:  # creator earnings per 1K total views (US audience)
+    tier1:
+      personal_finance: "$20-$40+"
+      legal_real_estate: "$20-$35"
+      business_entrepreneurship: "$15-$30"
+      tech_software: "$15-$25"
+      digital_marketing: "$12-$25"
+    tier2:
+      health_fitness: "$8-$15"
+      education: "$8-$15"
+      diy: "$8-$14"
+      food_cooking: "$6-$12"
+      travel: "$6-$12"
+    tier3:
+      beauty: "$5-$8"
+      gaming: "$2-$5 (median US $3.50)"
+      entertainment: "$2-$5"
+      lifestyle: "$3-$6"
+      music: "$1-$3"
+  geography:
+    us_vs_se_asia: "US viewers 5-8x more valuable"
+    finance_usa: "$15-$25"
+    finance_india: "$0.50-$1.50"
+  seasonality:
+    q4: "Oct-Dec CPMs 30-60% higher"
+    january: "cheapest CPMs of the year"
+  rpm_vs_cpm: "RPM always lower than CPM (creator earns per 1K views after YouTube's 45% cut; CPM is per 1K ad impressions before the cut)"
+
+ypp:  # -> references/monetization/ypp-compliance.md
+  expanded:
+    subscribers: 500
+    public_uploads: "3 in last 90 days"
+    watch_hours: "3K in 12 months"
+    shorts_views: "3M in 90 days"
+    unlocks: "Memberships, Super Chat/Thanks/Stickers, Shopping"
+  full:
+    subscribers: 1000
+    watch_hours: "4K in 12 months"
+    shorts_views: "10M in 90 days"
+    unlocks: "Ad revenue + Premium revenue"
+  review_time: "~1 month"
+  common_requirements: "2-step verification, no active strikes, linked AdSense"
+  policy_2025: "[2025] July 2025: 'Repetitious content' renamed 'Inauthentic content'; mass-produced/templated content risks monetization"
+
+revenue_streams:  # -> references/monetization/revenue-streams.md
+  memberships:
+    price_range: "$0.99-$499.99/month"
+    max_tiers: 25
+    youtube_cut: "30%"
+    case_study: "$217,000/year from memberships alone"
+  super_chat:
+    split: "70/30 creator/YouTube"
+    per_message: "$1-$500"
+    user_weekly_cap: "$2K/user/week"
+    typical_midsize: "$50-$500/month"
+    case_study_300k_subs: "$12,000/month (30-45% of total revenue)"
+  shopping_affiliate:
+    eligibility: "YPP + likely 10K+ subs (conflicting reports: 1K-15K range)"
+    commission: "5-20% (median ~15%)"
+    products_per_video: 60
+    attribution_window: "30 days"
+    product_stickers: "[2025] June 2025: 40% more clicks than standard product links"
+  brand_deals:
+    rates_5k_15k_views: "$1K-$1.5K per video"
+    rates_50k_250k_views: "$1.25K-$6.25K per video"
+    floor: "almost always $1K+"
+    per_view_gaming: "$0.037/view"
+    per_view_lifestyle: "$0.023/view"
+  premium:
+    global_subscribers: "125M+"
+    creator_share: "~55%"
+    revenue_contribution: "15-30% for Premium-leaning channels"
+    premium_lite: "$7.99/month (pays creators less than full Premium)"
+  ftc:
+    verbal: "first 15-30 seconds"
+    visual: "on screen 10+ seconds"
+    written: "first 2 lines of description"
+    toggle_not_sufficient: true
+    penalty: "$53,088 per violation (brand AND creator liable)"
+    ai_content: "double disclosure required"
+  external:
+    courses_example: "$99 x 500 students = $49,500"
+    patreon_fee: "10% + 2.9% Stripe"
+    ko_fi_fee: "Free"
+    substack_fee: "10%"
+    amazon_associates: "1-10%"
+    clickbank_digistore24: "20-75%"
+  industry:
+    creator_economy: "$127B+"
+    youtube_top_income: "28.6% of creators rank YouTube as top income platform"
+
+seo:  # -> references/seo/*.md
+  title:
+    hard_limit: "100 characters"
+    desktop_truncation: "~60-70 characters"
+    mobile_truncation: "~40-50 characters"
+    mrbeast: "under 50 characters (mobile '...' cutoff)"
+    front_load: "first 40-50 characters"
+    long_title_gain: "70-100 char titles outperform by 10-14% (10xCreator, 3M+ videos)"
+    numbers_in_titles: "+20-30% CTR"
+    clickbait_penalty: "[2025] late-2024 rollout (India first); Gemini AI compares content vs metadata"
+  description:
+    max_length: "5,000 characters"
+    visible_preview: "first 150-200 characters"
+    keyword_placement: "first 25 words"
+    body_length: "200-350 words, keyword 2-4x"
+    ai_overviews: "[2025] 29.5% of Google AI Overviews cite YouTube (BrightEdge, mid-2025)"
+  tags:
+    status: "vestigial; minimal ranking impact"
+    limit: "500 characters; spend max 30 seconds"
+    use_for: "misspellings, disambiguation, brand-new channels only"
+  chapters:
+    must_start_at: "0:00"
+    min_chapters: 3
+    min_chapter_length: "10 seconds"
+    google_snippets: "25%+ of Google search results include video snippets"
+    avd_gain: "+4% AVD (Backlinko)"
+    retention_gain: "up to 50% higher with timestamps (HubSpot)"
+  hashtags:
+    regular_optimal: "3-5"
+    regular_max: "15 (exceeding = ALL ignored)"
+    shorts: "1-5, 60 total characters"
+  captions:
+    watch_time_gain: "+12%"
+    caption_users_not_deaf: "80%"
+    manual_srt: "ranks better than auto-captions"
+  end_screens:
+    ranking_effect: "none directly"
+    healthy_ctr: "2%+"
+    strong_ctr: "4%+"
+    placement: "last 15-20 seconds"
+    engagement: "can double post-viewing engagement"
+  schema:
+    required: "name, thumbnailUrl, uploadDate (JSON-LD)"
+    ctr_gain: "[2025] 30% higher CTR with VideoObject schema (Backlinko 2025)"
+    main_content_rule: "video must be main page content since late 2023"
+
+thumbnail:  # -> references/thumbnail/*.md
+  faces: " +20-30% CTR (vidIQ); +921,000 views/video average (AmpiFire); neutral face underperforms"
+  text_overlay: "5 words max (ideally 3)"
+  decision_time: "under 1 second"
+  custom_thumbnail_usage: "90% of top-performing videos (YouTube Creator Academy)"
+  negative_space: "30-40% of thumbnail area"
+  specs: "1280x720 min, 1920x1080 recommended, 16:9, max 2MB, JPG/PNG/GIF/BMP"
+  ab_testing:  # mid-2024 rollout; [2025] title A/B added late 2024
+    max_variants: 3
+    metric: "watch time share (not just CTR)"
+    duration: "up to 2 weeks"
+    gains: "37-110% CTR improvements in case studies"
+    significance: "0.5% CTR difference matters at millions of impressions"
+    restrictions: "desktop-only setup; not for Shorts or kids content"
+  strikes:
+    warning: "first violation = warning, expires after 90 days"
+    termination: "3 strikes = channel termination"
+    pornographic: "immediate termination, no warning"
+
+strategy:  # -> references/strategy/*.md
+  hub_hero_help:
+    hero: "1-2x/year (2-3 major moments recommended)"
+    hub: "regular/episodic"
+    help: "always-on SEO capture"
+    evergreen_share: "70-80% evergreen, 20-30% trending"
+    teach_me: "[2025] Edelman: 59% of consumers want brands to teach them"
+  evergreen_updates: "updating evergreen content = 106%+ traffic increase"
+  playlists:
+    watch_time_gain: "+40% vs unoptimized channels"
+    growth_gain: "20-30% from playlist SEO"
+    ideal_size: "5-10 videos"
+    case_study: "views per start 1.2 -> 3.8 in one month after themed reorganization"
+  series: "optimal cycle: 5-7 video series"
+  phased_expansion:
+    authority: "months 1-6, core niche dominance"
+    expansion: "months 7-12, adjacent topics"
+    diversification: "year 2+, broader audience"
+  outlier_definition: "3-10x a channel's average views"
+
+new_channel:  # -> references/algorithm/promotion-cadence.md
+  under_500_subs: "active algorithmic promotion"
+  hype_feature: "3 votes/week/user, weighted toward smaller channels"
+  hype_beta: "5M hypes across 50K channels"
+
+api_quota:  # -> references/integrations/dataforseo.md, references/strategy/integration-architecture.md
+  data_api_daily: "10K units/day, resets Pacific midnight"
+  search_cost: "100 units per search call (max 100 searches/day)"
+  channel_data_script: "~16 units"
+  analytics_script: "~5 units"
+  transcript_script: "1-2 units"
+  analytics_api_limit: "200 results per query; groups up to 500 videos"
+  reporting_api: "60-day data availability window; 24-hour granularity"
+  dataforseo_workflow_cost: "$0.002-$0.04 typical; warn user above ~$0.05"
+
+channel_type_benchmarks:  # quick-reference extracted from templates/*.md
+  education:
+    rpm: "$8-15"
+    cpm: "$5-12"
+    ctr_target: "4.5% niche avg, 6%+ optimized"
+    retention: "42.1% avg"
+    optimal_length: "8-15 min"
+    evergreen_ratio: "80%+"
+  entertainment:
+    rpm: "$2-5"
+    ctr_target: "6.0% niche avg, 8%+ on Hero"
+    optimal_length: "8-12 min"
+    evergreen_ratio: "~30%"
+  tutorial:
+    rpm: "Tech $15-25, general skills $8-15"
+    ctr_target: "5-7%"
+    retention: "~42.1% (education-level)"
+    optimal_length: "7-15 min"
+    evergreen_ratio: "80%+"
+  vlog:
+    rpm: "$4-10"
+    returning_viewer_target: "40%+ of views from subscribers"
+    ctr_target: "5-7% from subscribers"
+    optimal_length: "8-12 min"
+    evergreen_ratio: "~40%"
+  review:
+    rpm: "Tech $15-25, Finance $20-40+"
+    ctr_target: "7.5% (Tech avg), 9%+ on comparisons/launches"
+    search_traffic: "70%+"
+    optimal_length: "8-15 min (15-20 for 3+ products)"
+    evergreen_ratio: "70%+"
+  commentary:
+    rpm: "$2-8 (cultural $2-5, news/politics $5-8)"
+    ctr_target: "6.0% niche avg, 8-12% strong channels"
+    retention_at_30s: "aim 55-65%"
+    first_7_days_views: "70% of lifetime views"
+    optimal_length: "8-15 min"
+    trending_ratio: "25-30%"
+  niche_authority:
+    rpm: "Finance $20-40+, Tech $15-25, Business $8-14, Education $8-15"
+    ctr_target: "6-9% with strong titles (education baseline 4.5%)"
+    avd_target: "50-60% (vs 42.1% educational average)"
+    evergreen_ratio: "70-80%"
+    optimal_length: "10-20 min"
+    revenue_per_sub: "5-10x higher than entertainment"
+  personal_brand:
+    rpm: "$5-25 (topic-dependent)"
+    offplatform_multiplier: "courses/coaching/consulting typically 3-10x AdSense"
+    email_list: "5K subs converts 2-5% on $200 product = $20K-50K/launch"
+    optimal_length: "8-15 min talking head/tutorials; vlogs 12-20 min"
+  shorts_first:
+    rpm: "$0.01-$0.07"
+    viewed_vs_swiped_target: "75%+ Viewed"
+    completion: "70% good, 90%+ exceptional"
+    growth_ceiling: "100K subs in 3-6 months achievable"
+    longform_bridge: "1-2 long-form/week by 5K subs; long-form RPM 10-100x Shorts"
+
+universal:
+  dual_format_growth: "long-form + Shorts together accelerate growth 40-60%"
+  twelve_month_cadence: "12+/month = 8x faster view growth (vidIQ)"
