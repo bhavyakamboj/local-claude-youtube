@@ -1,223 +1,147 @@
-# Competitor Sub-Skill
+# Competitor Gap Analysis
 
-This sub-skill performs a multi-dimensional competitor gap analysis by spawning four parallel agents that each investigate a distinct competitive dimension — top video patterns, keyword gaps, format gaps, and audience unmet needs. The combined output reveals specific, actionable content opportunities that competitors have validated with their audience but left gaps the creator can exploit.
+Multi-dimensional competitor analysis across four dimensions — top video patterns, keyword gaps,
+format gaps, audience unmet needs — revealing exploitable opportunities competitors validated but
+left open.
 
-## Inputs Required
+**Inputs.** Required: competitor channels (max 3) · user's channel niche. Optional: user's channel
+URL or name · user's recent video titles (keyword gap analysis).
 
-- **Competitor channels** (list, max 3): channel names or URLs to analyse
-- **User's channel niche** (string): the creator's content category
-- **User's channel URL or name** (optional): for direct comparison
-- **User's recent video titles** (optional): for keyword gap analysis
+## Map-Reduce Architecture (2×2 batching — hard limit)
 
-## Reference Files to Load
+**Never spawn more than 2 agents at once.** Two batches of two, merging between them.
 
-- `references/seo-playbook.md`
-- `references/algorithm-guide.md`
+### Coordinator Brief (≤1,500 tokens — emit this to every worker)
 
-## DataForSEO Research (When Available)
+```
+COMPETITORS: [1-3 channels, subs/tier if known] | USER NICHE: [niche]
+USER CHANNEL: [url/name or "not provided"] | USER RECENT TITLES: [list or "not provided"]
+OUTLIER THRESHOLD: 3-10x the competitor's channel average views
+YOUR DIMENSION: [one of the four] | LOAD ONLY THESE SLICES: [your files]
+PRIMARY DATA SOURCE: [DataForSEO YouTube tools if present, else execution scripts]
+RETURN: findings as bullets with counts and frequencies, top 3 opportunities with evidence,
+        anything estimated marked [estimated].
+CONSTRAINT: max 1,200 tokens in your reply. Never lower the outlier threshold.
+```
 
-DataForSEO provides far richer competitor intelligence than the YouTube Data API alone. When available, use it as the PRIMARY data source for competitor analysis:
+### Batch 1 (2 agents) → Merge 1 → Batch 2 (2 agents) → Merge 2
 
-1. **YouTube SERP mapping**: For each competitor's known keywords (extracted from their titles), run `serp_youtube_organic_live_advanced` to see where competitors rank vs where they don't. This builds the keyword gap map with real ranking data.
-2. **Video deep-dive**: Use `serp_youtube_video_info_live_advanced` on competitor top videos to get full metadata: tags, category, exact view/like/comment counts, duration, and publication date.
-3. **Comment mining**: Use `serp_youtube_video_comments_live_advanced` on competitor videos (Agent D) to extract audience complaints, questions, and content requests without needing YouTube API OAuth.
-4. **Transcript analysis**: Use `serp_youtube_video_subtitles_live_advanced` on competitor top videos to understand their content structure, talking points, and hooks.
-5. **Keyword expansion**: Run `dataforseo_labs_google_keyword_ideas` with niche seed keywords to discover keyword opportunities neither the user nor competitors are targeting.
-6. **Volume + difficulty for gaps**: Batch all identified keyword gaps into `kw_data_google_ads_search_volume` and `dataforseo_labs_bulk_keyword_difficulty` to quantify the opportunity.
-7. **Trend validation**: Use `kw_data_google_trends_explore` on top keyword gaps to confirm they're rising, not declining.
+| Agent | Dimension | Loads |
+|-------|-----------|-------|
+| A | Top Video Analysis | `references/thumbnail/title-formulas-policies.md`, `references/thumbnail/design-ab-testing.md` |
+| B | Keyword Gap | `references/seo/titles-keywords.md`, `references/strategy/integration-architecture.md` |
+| C | Format Gap | `references/strategy/content-mix.md`, grep `references/data/benchmarks.yaml` for `video_length`, `shorts` |
+| D | Audience Gap | `references/scripting/graphs-ctas.md` → `## Retention Graph Diagnosis` |
 
-**Fallback:** If DataForSEO is unavailable, use `execution/search_competitor_videos.py` (YouTube Data API, 100 units/search) and WebSearch.
+**Merge 1** (after A+B): align title patterns with keyword gaps — a title pattern the user
+already matches is not a gap, and a keyword gap with no title-pattern demand is weak.
+**Merge 2** (after C+D): reconcile against Merge 1, ranking opportunities by validated demand.
 
-**Efficiency:** Typical competitor analysis costs ~$0.02 (6-10 API calls). Use video_info in batches where possible.
+### Worker scopes
 
-## Parallel Agents
+- **A — Top Video**: each competitor's top 10 by views; title patterns (structures, power words,
+  number usage); thumbnail styles (face vs no-face, text overlay, colour); dominant topic clusters;
+  average length of top performers.
+- **B — Keyword Gap**: keywords from competitor titles/descriptions vs the user's content; what
+  competitors rank for and the user does not; difficulty and volume per gap.
+- **C — Format Gap**: formats (tutorial, listicle, reaction, review, vlog, comparison, case study,
+  interview, challenge, documentary) performing above channel average; high performers the user has
+  never attempted.
+- **D — Audience Gap**: comments on the last 10-20 videos; recurring complaints, unanswered
+  questions, content requests; video ideas viewers explicitly ask for.
 
-**Yes — spawn 4 parallel agents.** Each agent operates independently and produces its own section of the final output. Use DataForSEO YouTube tools (`serp_youtube_organic_live_advanced`, `serp_youtube_video_info_live_advanced`, `serp_youtube_video_comments_live_advanced`) as the primary data source. Fall back to `execution/search_competitor_videos.py` if DataForSEO is unavailable.
+## References
 
-### Agent A: Top Video Analysis
-- Retrieve each competitor's top 10 videos by view count
-- Extract common title patterns (structures, power words, number usage)
-- Categorise thumbnail styles (face vs no-face, text overlay patterns, colour schemes)
-- Identify topic clusters that dominate their top content
-- Note average video length of top performers
+Workers load only their slices above; the coordinator needs none — it merges, ranks, and
+synthesises. Outlier definition and the 3-10x range: grep `references/data/benchmarks.yaml` for
+`outlier_definition`. Do **not** load `references/seo-playbook.md` or
+`references/algorithm-guide.md`; both superseded.
 
-### Agent B: Keyword Gap
-- Extract keywords and topics from competitor video titles and descriptions
-- Cross-reference against the user's existing content
-- Identify keywords and topics that competitors rank for but the user does not cover
-- Assess keyword difficulty and search volume tier for each gap
+**Data retrieval:** default path `references/integrations/fallbacks.md` —
+`execution/search_competitor_videos.py` (100 quota units per search) plus WebSearch. No API
+exposes competitor private analytics; estimate from public signals and mark it.
 
-### Agent C: Format Gap
-- Catalogue content formats each competitor uses (tutorial, listicle, reaction, review, vlog, comparison, case study, interview, challenge, documentary-style)
-- Identify formats that perform above channel average for competitors
-- Compare against the user's format repertoire
-- Flag high-performing formats the user has never attempted
+**DataForSEO** (when present, primary source, ~$0.02 / 6-10 calls): SERP mapping per competitor
+keyword (B) · video deep-dive for tags and exact counts (A) · comment mining without OAuth (D) ·
+transcript structure and hooks (C) · keyword expansion plus batched gap volume/difficulty and
+trend validation (B). Tool names and costs: `references/integrations/dataforseo.md`.
 
-### Agent D: Audience Gap
-- Analyse competitor comment sections on recent videos (last 10-20 videos)
-- Extract recurring complaints, unanswered questions, and content requests
-- Identify audience frustrations that competitors are not addressing
-- Catalogue specific video ideas that viewers are explicitly asking for
+## Execution Steps
 
-## Step-by-Step Execution
+1. **Validate competitor channels** — confirm each is in the same or adjacent niche.
+2. **Emit the coordinator brief**, **run Batch 1** (A+B), **merge**, **run Batch 2** (C+D),
+   **merge against Merge 1**, then **synthesise** the gap map, outliers, quick wins, and
+   differentiation angles.
 
-1. Load both reference files. Internalise SEO keyword analysis methods and algorithm signals that determine which content gets recommended.
-2. Validate competitor channels. Confirm each is in the same or adjacent niche as the user.
-3. Spawn all 4 agents in parallel. Each agent uses DataForSEO YouTube tools as the primary data source (`serp_youtube_organic_live_advanced`, `serp_youtube_video_info_live_advanced`, `serp_youtube_video_comments_live_advanced`, `serp_youtube_video_subtitles_live_advanced`). Fall back to `execution/search_competitor_videos.py` if DataForSEO is unavailable.
-4. Agent A retrieves top 10 videos per competitor and analyses title/thumbnail/topic patterns.
-5. Agent B extracts keywords from competitor content and identifies gaps against the user's existing videos.
-6. Agent C catalogues content formats and identifies format opportunities.
-7. Agent D scans comment sections for unmet audience needs.
-8. Collect all 4 agent outputs and synthesise into the unified report.
-9. Generate the content gap map, outlier analysis, quick win opportunities, and differentiation angles from the combined agent data.
+**Fallback:** without the Agent tool, run all four dimensions inline A → B → C → D and note it.
 
 ## Output Template
 
 ```markdown
 ## Competitor Gap Analysis
 
-**Competitors analysed**: [List of 1-3 competitor channels]
-**User's niche**: [Niche]
-**Analysis date**: [Date]
-
----
+**Competitors analysed**: [1-3 channels] | **User's niche**: [Niche] | **Date**: [Date]
 
 ### 1. Competitor Profiles
 
-| Attribute | [Competitor 1] | [Competitor 2] | [Competitor 3] |
-|-----------|----------------|----------------|----------------|
-| Subscribers | [N] | [N] | [N] |
-| Size tier | [Micro/Small/Mid/Large/Mega] | ... | ... |
-| Est. monthly views | [N] | ... | ... |
-| Upload frequency | [N/week] | ... | ... |
-| Primary strategy | [Search/Browse/Shorts/Mixed] | ... | ... |
-| Monetisation approach | [Ads/Sponsors/Products/Mixed] | ... | ... |
-| Avg video length | [M:SS] | ... | ... |
+`Attribute | [Comp 1] | [Comp 2] | [Comp 3]` across: subs/size tier · est. monthly views · upload
+frequency · primary strategy · monetisation approach · avg video length
 
----
+### 2. Top Video Analysis (Batch 1, Agent A)
 
-### 2. Top Video Analysis (Agent A)
+**Top 10 by views per competitor**: `# | Title | Views | Length | Topic Cluster`
+**Title patterns**: [pattern — example — frequency] · **Thumbnail patterns**: [style — frequency]
+· **Dominant topic clusters**: [3-5 areas]
 
-**[Competitor 1] — Top 10 by views**:
+### 3. Content Gap Map (Batch 1, Agent B)
 
-| # | Title | Views | Length | Topic Cluster |
-|---|-------|-------|--------|---------------|
-| 1 | [Title] | [N] | [M:SS] | [Cluster] |
-| ... | ... | ... | ... | ... |
+`Topic/Keyword | [Comp 1] | [Comp 2] | [Comp 3] | User | Opportunity` — e.g. Yes/Yes/No/**No** =
+HIGH
 
-*(Repeat for each competitor)*
+**Top keyword gaps** (competitor ranks, user does not): **[Keyword]** — volume tier, difficulty
+[Low/Med/High], relevance [High/Med]
 
-**Title patterns detected**:
-- [Pattern 1]: [Example — frequency across top videos]
-- [Pattern 2]: [Example — frequency]
-- [Pattern 3]: [Example — frequency]
+### 4. Format Gap (Batch 2, Agent C)
 
-**Thumbnail patterns**:
-- [Style 1]: [Description — frequency]
-- [Style 2]: [Description — frequency]
+`Format | [Comp 1] Avg Perf | [Comp 2] | [Comp 3] | User Uses?` — perf is Above/At/Below channel
+average
 
-**Dominant topic clusters**: [List the 3-5 topic areas that dominate competitor top content]
+**Format opportunities** (high competitor performance, user hasn't tried): **[Format]** — why it
+works, adaptation suggestion
 
----
+### 5. Audience Gap (Batch 2, Agent D)
 
-### 3. Content Gap Map (Agent B)
-
-| Topic / Keyword | [Comp 1] | [Comp 2] | [Comp 3] | User | Opportunity |
-|-----------------|----------|----------|----------|------|-------------|
-| [Keyword 1] | Yes | Yes | No | **No** | HIGH |
-| [Keyword 2] | Yes | No | No | **No** | MEDIUM |
-| ... | ... | ... | ... | ... | ... |
-
-**Top keyword gaps** (competitor ranks, user does not):
-1. **[Keyword]** — Search volume: [Tier], Difficulty: [Low/Med/High], Relevance: [High/Med]
-2. ...
-3. ...
-4. ...
-5. ...
-
----
-
-### 4. Format Gap (Agent C)
-
-| Format | [Comp 1] Avg Perf | [Comp 2] Avg Perf | [Comp 3] Avg Perf | User Uses? |
-|--------|-------------------|-------------------|-------------------|------------|
-| Tutorial | [Above/At/Below avg] | ... | ... | [Yes/No] |
-| Listicle | ... | ... | ... | ... |
-| Comparison | ... | ... | ... | ... |
-| Case Study | ... | ... | ... | ... |
-| ... | ... | ... | ... | ... |
-
-**Format opportunities** (high competitor performance, user has not tried):
-1. **[Format]** — Why it works: [Reasoning], Adaptation suggestion: [How user can make it their own]
-2. ...
-3. ...
-
----
-
-### 5. Audience Gap (Agent D)
-
-**Recurring complaints in competitor comments**:
-1. "[Complaint/frustration]" — Frequency: [Common/Occasional], Opportunity: [Description]
-2. ...
-3. ...
-
-**Unanswered questions**:
-1. "[Question viewers keep asking]" — Video idea: [Title concept]
-2. ...
-3. ...
-
-**Explicitly requested content**:
-1. "[What viewers asked for]" — Times seen: [N], Competitor response: [Addressed/Ignored]
-2. ...
-3. ...
-
----
+**Recurring complaints**: "[complaint]" — frequency, opportunity · **Unanswered questions**:
+"[question]" — video idea · **Requested content**: "[request]" — times seen [N], response
+[Addressed/Ignored]
 
 ### 6. Outlier Video Analysis
 
-Videos performing 3x+ above the competitor's channel average:
+Videos 3x+ above channel average: `Video | Channel | Views | Channel Avg | Multiple | Why`
+**Replicability assessment**: [which strategies are adaptable, which are one-time events]
 
-| Video | Channel | Views | Channel Avg | Multiple | Why It's an Outlier |
-|-------|---------|-------|-------------|----------|-------------------|
-| "[Title]" | [Comp] | [N] | [N] | [Xx] | [Specific factors] |
-| ... | ... | ... | ... | ... | ... |
+### 7. Quick Win Opportunities (top 5)
 
-**Replicability assessment**: [Which outlier strategies can the user adapt, which are one-time events]
-
----
-
-### 7. Quick Win Opportunities
-
-Top 5 video ideas based on validated competitor demand with gaps:
-
-| # | Video Idea | Source | Difficulty | Expected Impact |
-|---|-----------|--------|------------|-----------------|
-| 1 | [Title concept] | [Which gap: keyword/format/audience] | [Easy/Medium/Hard] | [High/Medium] |
-| 2 | ... | ... | ... | ... |
-| 3 | ... | ... | ... | ... |
-| 4 | ... | ... | ... | ... |
-| 5 | ... | ... | ... | ... |
-
----
+| # | Video Idea | Source | Difficulty | Impact |
+|---|-----------|--------|------------|--------|
+| 1 | [Title concept] | [keyword/format/audience gap] | [Easy/Med/Hard] | [High/Med] |
 
 ### 8. Differentiation Angles
 
-How to cover the same topics as competitors while standing out:
-
-1. **[Angle]**: [Description — how this creates distinct positioning]
-2. **[Angle]**: [Description]
-3. **[Angle]**: [Description]
+1. **[Angle]**: [how this creates distinct positioning] *(3 angles)*
 ```
 
 ## Quality Criteria
 
-- All 4 agents produce output; no section is left empty or marked as unavailable
-- Competitor profiles include realistic estimates, not fabricated precision
-- Content gap map shows clear opportunities where competitors have coverage and the user does not
-- Keyword gaps include difficulty and search volume assessments, not just topic names
-- Format gap analysis compares performance relative to channel average, not absolute views
-- Audience gap findings come from comment analysis patterns, not assumptions
-- Outlier videos must be 3x+ channel average to qualify; the threshold is not lowered
-- Quick win opportunities are validated by at least two data points (keyword demand + audience request, or competitor success + format gap)
-- Differentiation angles are specific and actionable, not generic advice like "be authentic"
-- The analysis does not recommend copying competitors; it identifies gaps and unique positioning
+- All 4 dimensions produce output; no section left empty or marked unavailable
+- Competitor profiles use realistic estimates, not fabricated precision
+- The gap map shows clear cases where competitors have coverage and the user does not; keyword
+  gaps include difficulty and volume assessments, not just topic names
+- Format gap compares performance relative to channel average, not absolute views
+- Audience gap findings come from comment patterns, not assumptions
+- Outlier videos must be 3x+ channel average — the threshold is never lowered
+- Quick wins validated by at least two data points (keyword demand + audience request, or
+  competitor success + format gap)
+- Differentiation angles specific and actionable, never "be authentic"; never recommend copying
+  competitors — identify gaps and unique positioning
+- **Never exceed 2 concurrent agents** — verify batch boundaries before spawning

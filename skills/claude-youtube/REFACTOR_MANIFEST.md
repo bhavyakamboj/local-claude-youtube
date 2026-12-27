@@ -3,11 +3,16 @@
 Tracks every original file in `skills/claude-youtube/` and where its content now lives.
 Token figures use the bytes/4 heuristic.
 
-**Status:** Phase 1 (inventory) and Phase 2 (data extraction + reference split) complete.
-Phase 3 (sub-skill rewrite), Phase 4 (SKILL.md compression), Phase 5 (execution helpers),
-and Phase 6 (verification) are pending. **No original file has been deleted or rewritten
-yet** — every caller still points at the original paths, so the skill is behaviourally
-unchanged at this commit.
+**Status:** Phases 1-3 complete. Phase 4 (SKILL.md compression), Phase 5 (execution helpers),
+and Phase 6 (verification) are pending.
+
+**The 9 original guides and 9 original templates are still on disk but no longer loaded.**
+Every sub-skill now points at the atomic slices; the old paths appear only inside explicit
+"Do **not** load" lines. They are retained until Phase 4/6 confirm no caller remains, then
+deleted — 31,277 tokens of dead weight.
+
+`SKILL.md` is untouched so far, so it still describes the superseded architecture (4
+simultaneous agents, old reference table). Phase 4 replaces it.
 
 ---
 
@@ -105,6 +110,72 @@ all 6 `execution/` scripts are unchanged. They are superseded, not yet rewired.
 
 ---
 
+## Phase 3: sub-skill rewrite
+
+All 14 sub-skills rewritten to load atomic slices instead of whole guides. Two structural
+changes:
+
+**Targeted loading.** Every sub-skill gained a "References (load slices, not whole guides)"
+table mapping each *need* to one file plus the specific `##` heading inside it, and an explicit
+"Do **not** load" line naming the superseded guide. DataForSEO and NanoBanana prose collapsed
+to a short conditional that loads `references/integrations/*` only when the tool is present;
+`references/integrations/fallbacks.md` is the default path everywhere.
+
+**2×2 Map-Reduce for `audit` and `competitor`.** The old "spawn 4 parallel agents, all
+simultaneously" instruction is replaced by:
+
+```
+Coordinator emits brief (<=1,500 tok)
+  -> Batch 1: 2 agents in parallel (audit: A=SEO, B=Performance | competitor: A=Top video, B=Keyword gap)
+  -> Merge 1
+  -> Batch 2: 2 agents in parallel (audit: C=Strategy, D=Monetisation | competitor: C=Format, D=Audience)
+  -> Merge 2, resolving conflicts against Merge 1
+```
+
+Each worker loads only its own two slices and returns a <=1,200-token report. Both files carry
+an explicit "Never exceed 2 concurrent agents" quality criterion and an inline fallback that runs
+the four dimensions sequentially when the Agent tool is unavailable.
+
+Output templates, quality criteria, and every instruction are preserved — only the loading
+strategy and concurrency model changed. Sub-skill total: 29,086 → 24,279 tokens (-16%).
+
+### Per-file token counts (target band 800-1,800)
+
+| Sub-skill | Tokens | Sub-skill | Tokens |
+|---|---|---|---|
+| analyze | 1,783 | metadata | 1,796 |
+| audit | 1,799 | monetize | 1,761 |
+| calendar | 1,789 | repurpose | 1,677 |
+| competitor | 1,797 | script | 1,790 |
+| hook | 1,535 | seo | 1,767 |
+| ideate | 1,792 | shorts | 1,428 |
+| strategy | 1,786 | thumbnail | 1,775 |
+
+All 14 land inside the band. Eight files (analyze, audit, calendar, ideate, metadata, monetize,
+strategy, thumbnail) sit within ~40 tokens of the ceiling, so any future addition to them
+breaches the budget — trim before adding.
+
+### Smoke checks passed
+
+- **Broken references:** zero. Every `references/`, `templates/`, and `execution/` path cited in
+  a sub-skill exists on disk.
+- **Old guides:** every mention of the 9 superseded guides is inside an explicit
+  "Do **not** load" line. No sub-skill instructs a reader to open one.
+- **Old templates:** no sub-skill cites a `templates/*-channel.md` file; all use
+  `channel_profiles.yaml`.
+- **Stale concurrency language:** no remaining "spawn 4" or "simultaneously" instructions.
+
+### Oversized Tier 3 files — deferred by decision
+
+`monetization/revenue-streams.md` (992 tok) and `thumbnail/design-ab-testing.md` (848 tok) exceed
+the 800-token guideline. Splitting them would fragment single coherent tables, so they stay as-is.
+Their callers already reference specific headings rather than the whole file — `monetize.md` names
+`## Brand Deals`, `## Channel Memberships`, `## Shorts Monetisation`, and
+`## External Revenue Streams`; `thumbnail.md` names `## Visual Design Rules`, `## A/B Testing`,
+and `## Information Split Rule`. **Revisit only if Phase 6 cold-prefill still misses budget.**
+
+---
+
 ## Fact-preservation audit
 
 Automated check across the 9 original guides vs the 28 new files: every numeric token
@@ -122,15 +193,30 @@ Tubefilter/Digital i, Edelman, MrBeast), and all edge cases survive.
 
 ---
 
-## Phase 3–6 plan (not started)
+## Phase 4–6 plan (not started)
 
 | Phase | Work | Expected effect |
 |---|---|---|
-| 3 | Rewrite 14 sub-skills to 800–1,800 tok: replace "read guide X fully" with targeted anchor loads into the atomic files; collapse DataForSEO/NanoBanana prose to a one-line conditional pointing at `integrations/`; convert `audit` and `competitor` from 4 parallel agents to 2×2 batched Map-Reduce with a ≤1,500-token coordinator brief; point template loads at `channel_profiles.yaml` deltas | Cold-prefill under 2,500 per command |
-| 4 | Compress `SKILL.md` to ≤1,200 tok, static and byte-identical for prefix caching: routing table for 14 commands, max-2 concurrency rule, ≤1,024-char frontmatter description; move MCP and script prose out | Tier 1 cache hit on every call |
+| 4 | Compress `SKILL.md` to ≤1,200 tok, static and byte-identical for prefix caching: routing table for 14 commands, max-2 concurrency rule, ≤1,024-char frontmatter description, atomic reference table, script/MCP prose removed | Tier 1 cache hit on every call; removes the ~1,900 tok of stale MCP and script prose |
 | 5 | Optional: `--summarize` JSON helpers on the 6 `execution/` scripts | Fewer tokens reading script output |
-| 6 | Verification eval suite: token counts per command, fact-preservation re-run, broken-reference scan | Confirms the ≤2,500 target |
-| — | Delete the 9 original guides and 9 original templates once Phase 3 rewires every caller | Removes 31,277 tok of dead weight |
+| 6 | Verification eval suite: per-command token counts, fact-preservation re-run, broken-reference scan, and a check that no sub-skill still cites an old guide | Confirms the ≤2,500 target |
+| — | Delete the 9 original guides and 9 original templates after Phase 6 confirms no callers | Removes 31,277 tok of dead weight |
 
-Deleting the originals is deliberately deferred: until Phase 3 lands, the sub-skills still
-reference the old paths, and removing them first would break the skill.
+## Cold-prefill projection
+
+Per-command cold-prefill after Phase 3, assuming SKILL.md is compressed to the 1,200-token
+target in Phase 4:
+
+| Command | SKILL.md | Sub-skill | Slices loaded | Projected |
+|---|---|---|---|---|
+| `hook` | 1,200 | 1,535 | 1,181 (2 slices) + benchmarks grep | ~3,900 |
+| `shorts` | 1,200 | 1,428 | 1,191 (2 slices) | ~3,800 |
+| `seo` | 1,200 | 1,767 | 1,601 (3 slices) | ~4,600 |
+| `audit` (coordinator) | 1,200 | 2,056 | ~400 (merge only) | ~3,700 |
+| `audit` (worker) | 0 | brief 1,500 | ~1,100 (2 slices) | ~2,600 |
+| `competitor` (worker) | 0 | brief 1,500 | ~1,250 (2 slices) | ~2,750 |
+
+**The Map-Reduce split is what makes the target reachable for `audit` and `competitor`:** each
+worker sees the ≤1,500-token brief plus two slices, not SKILL.md plus the coordinator plus four
+guides. Single-threaded commands sit above 2,500 because their sub-skill and slices are both
+large; closing that gap is Phase 4's job (SKILL.md 3,117 → 1,200) and, if still short, Phase 5.

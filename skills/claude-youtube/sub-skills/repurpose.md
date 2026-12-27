@@ -1,20 +1,35 @@
-# Repurpose Sub-Skill
+# Repurpose
 
-This sub-skill transforms a single YouTube video into a complete cross-platform content distribution package. It extracts the highest-value moments for Shorts, restructures the core message for blog posts, social media, email, podcast, and community posts — each adapted to the native format and audience expectations of the target platform rather than simply copy-pasting the transcript.
+Transforms one YouTube video into a complete cross-platform distribution package: Shorts
+extraction plus blog, LinkedIn, X/Twitter, email, podcast, and Community adaptations — each
+natively formatted for its platform rather than copy-pasted from the transcript.
 
 ## Inputs Required
 
-- **Video title** (string): the published or working title
-- **Video description or full script** (string): either the YouTube description, bullet-point summary, or complete transcript/script
-- **Target platforms** (list): which platforms to generate content for (defaults to all)
-- **Available resources** (optional): what the creator has access to (e.g., video editor, blog, email list, podcast feed)
-- **Video duration** (optional): total length for timestamp calculations
+- **Video title** (string): published or working title
+- **Video description or full script** (string): description, bullet summary, or full
+  transcript/script
+- **Target platforms** (list): which to generate (defaults to all)
+- **Available resources** (optional): editor, blog, email list, podcast feed
+- **Video duration** (optional): total length, for timestamp calculations
 - **Video chapters/timestamps** (optional): existing chapter markers
 
-## Reference Files to Load
+## References (load slices, not whole guides)
 
-- `references/repurposing-guide.md`
-- `references/shorts-playbook.md`
+| Need | Load |
+|------|------|
+| All platform workflows and the universal rules | `references/strategy/repurposing-workflows.md` (382 tok) |
+| Shorts extraction specs, hook-value bomb-CTA, clipping yield | `references/shorts/format-seo.md` → `## Repurposing to/from Shorts` and `## Format & Specs` |
+| Shorts hook window and loop mechanics | `references/shorts/algorithm-funnel.md` → `## Signal Hierarchy` |
+| Blog embed and Key Moments schema | `references/seo/schema-endcreens.md` (286 tok) |
+| Numbers only | Grep `references/data/benchmarks.yaml` for `shorts.format` |
+
+Do **not** load `references/repurposing-guide.md` or `references/shorts-playbook.md`; both are
+superseded.
+
+**Data retrieval:** default path is `references/integrations/fallbacks.md`. Use
+`execution/fetch_transcript.py` (1-2 quota units) to pull the transcript when only a URL is
+given.
 
 ## Parallel Agents
 
@@ -22,58 +37,56 @@ Not required. Execute sequentially.
 
 ## Step-by-Step Execution
 
-1. Load both reference files. Internalise platform-specific formatting rules, Shorts extraction criteria, and the repurposing best practices.
-2. Analyse the video content to identify the core message, key insights, quotable moments, emotional peaks, and standalone segments that work without full context.
-3. Extract 3-5 Shorts candidates. For each, identify the timestamp range, rate the hook quality (does the first 1-3 seconds work standalone?), write a Shorts-native title, and rewrite the hook for vertical scroll-stop format. Determine posting order based on hook strength and topic independence.
-4. Generate a blog post outline. Map video chapters or major sections to H2/H3 headings. Design an SEO-optimised structure with a target keyword. Plan YouTube embed placement with timestamp parameters for Google Key Moments markup.
-5. Write a LinkedIn post. Extract the professional or industry angle. Write a 150-word hook paragraph plus 3 key takeaways. Match LinkedIn's native tone (insight-driven, no clickbait).
-6. Write an X/Twitter thread. Create a hook tweet that stands alone, 4-6 insight tweets that each deliver independent value, and a CTA tweet linking back to the video. Each tweet must be under 280 characters.
-7. Write an email newsletter block. Generate 2 subject line A/B variants, preview text (40-90 characters), a 200-word distillation of the video's core value, and a link CTA.
-8. Create a podcast episode outline. Restructure the video content for audio-only consumption: remove visual-dependent segments, add verbal context where the video relied on screen content, and suggest a discussion or interview framing.
-9. Write a YouTube Community post. Describe an image concept (poll, behind-the-scenes, or key frame), write caption text, and include a CTA driving views to the video. This should publish same-day as the video for maximum algorithm signal.
+1. **Load the slices** above.
+2. **Analyse the video**: core message, key insights, quotable moments, emotional peaks, and
+   standalone segments that work without full context.
+3. **Extract 3-5 Shorts candidates**: timestamp range, hook quality (does the first 1-3 seconds
+   work standalone?), Shorts-native title, and a hook rewritten for vertical scroll-stop. Order
+   posting by hook strength and topic independence. Target the "hook-value bomb-CTA" structure —
+   it outperforms continuous clips by 74%.
+4. **Generate a blog outline**: map chapters to H2/H3 headings, target a real SEO keyword, plan
+   YouTube embed placement with `?t=` timestamps for Google Key Moments markup.
+5. **Write the LinkedIn post**: professional angle, 150-word hook plus 3 key takeaways,
+   insight-driven tone with no clickbait.
+6. **Write the X/Twitter thread**: a hook tweet that stands alone, 4-6 insight tweets each with
+   independent value, and a CTA tweet linking back. Every tweet under 280 characters.
+7. **Write the email newsletter block**: 2 subject line A/B variants, preview text (40-90
+   characters), a 200-word distillation, and a link CTA.
+8. **Create the podcast outline** for audio-only: remove visual-dependent segments, add verbal
+   context where the video relied on screen content, suggest discussion or interview framing.
+   Only suitable for interview/discussion formats.
+9. **Write the Community post**: image concept (poll, behind-the-scenes, or key frame), caption,
+   and a CTA — published same-day as the video for the cross-promotion signal.
 
 ## Output Template
 
 ```markdown
 ## Repurposing Package: "[Video Title]"
 
----
-
 ### 1. Shorts Extraction (3-5 clips)
 
 | # | Timestamp | Hook Quality | Post Order | Title |
 |---|-----------|-------------|------------|-------|
-| 1 | [MM:SS-MM:SS] | [Strong/Medium/Weak] | [1st/2nd/etc.] | [Shorts title, 20-40 chars] |
-| 2 | ... | ... | ... | ... |
-| 3 | ... | ... | ... | ... |
+| 1 | [MM:SS-MM:SS] | [Strong/Medium/Weak] | [1st/2nd] | [Shorts title, 20-40 chars] |
 
-**Clip 1 — "[Title]"**
-- **Hook rewrite** (first 1-3s): "[Scroll-stopping opening line]"
-- **Why this clip**: [What makes it standalone-worthy]
-- **Loop setup**: [How final 1-2s connects back to opening]
+**Clip N — "[Title]"**
+- **Hook rewrite** (first 1-3s): "[scroll-stopping opening line]"
+- **Why this clip**: [what makes it standalone-worthy]
+- **Loop setup**: [how the final 1-2s connects back to the opening]
 
-*(Repeat for each clip)*
-
-**Posting schedule**: Post Clip [N] first (strongest hook), space remaining clips 2-3 days apart.
-
----
+**Posting schedule**: Post the strongest hook first, space remaining clips 2-3 days apart.
 
 ### 2. Blog Post
 
-**Target keyword**: [Primary SEO keyword]
-**Estimated word count**: [N words]
+**Target keyword**: [Primary SEO keyword] | **Estimated word count**: [N]
 
-#### Outline:
 1. **[H2: Introduction]** — [2-sentence summary, embed video here]
-2. **[H2: Section from chapter]** — [Key points, embed at ?t=XXs]
-3. **[H2: Section]** — [Key points]
-4. ...
-5. **[H2: Conclusion / CTA]** — [Summary + link to related content]
+2. **[H2: Section from chapter]** — [key points, embed at ?t=XXs]
+3. **[H2: Conclusion / CTA]** — [summary + link to related content]
 
-**Embed strategy**: Place YouTube embeds with `?t=` timestamps at each major section. Use structured data for Google Key Moments.
-**Internal links**: [Suggest 2-3 related posts to link to/from]
-
----
+**Embed strategy**: YouTube embeds with `?t=` timestamps at each major section; structured data
+for Google Key Moments.
+**Internal links**: [2-3 related posts]
 
 ### 3. LinkedIn Post
 
@@ -84,77 +97,58 @@ Not required. Execute sequentially.
 > 2. [Takeaway]
 > 3. [Takeaway]
 >
-> [CTA: link to video or ask engagement question]
+> [CTA: link to video or engagement question]
 
-**Best posting time**: [Weekday, time range for LinkedIn engagement]
-
----
+**Best posting time**: [weekday, time range]
 
 ### 4. X/Twitter Thread
 
-**Tweet 1 (Hook)**:
-> [Hook tweet — standalone insight, under 280 chars]
+**Tweet 1 (Hook)**: > [standalone insight, under 280 chars]
 
-**Tweet 2-N (Insights)**:
-> [Insight tweet — independent value, under 280 chars]
+**Tweets 2-N (Insights)**: > [independent value, under 280 chars] *(4-6 tweets)*
 
-*(4-6 insight tweets)*
+**Final Tweet (CTA)**: > [CTA with video link, under 280 chars]
 
-**Final Tweet (CTA)**:
-> [CTA tweet with video link, under 280 chars]
-
-**Thread length**: [N] tweets
-**Best posting time**: [Day/time recommendation]
-
----
+**Thread length**: [N] tweets | **Best posting time**: [day/time]
 
 ### 5. Email Newsletter
 
-**Subject Line A**: [Variant A — curiosity-driven]
-**Subject Line B**: [Variant B — benefit-driven]
+**Subject Line A**: [curiosity-driven]
+**Subject Line B**: [benefit-driven]
 **Preview text**: [40-90 characters]
 
 > [200-word distillation of video value]
 >
 > [CTA button text]: Watch the full breakdown -> [video link]
 
----
-
 ### 6. Podcast Episode Outline
 
-**Episode title**: [Audio-optimised title]
-**Estimated duration**: [N minutes]
+**Episode title**: [audio-optimised] | **Estimated duration**: [N minutes]
 
-1. **Intro** ([M:SS]): [Context setting — what listeners will learn]
-2. **Segment 1** ([M:SS]): [Topic — add verbal context for visual-dependent parts]
-3. **Segment 2** ([M:SS]): [Topic]
-4. ...
-5. **Outro** ([M:SS]): [Key takeaway + CTA to YouTube video for visual content]
+1. **Intro** ([M:SS]): [what listeners will learn]
+2. **Segment N** ([M:SS]): [topic — add verbal context for visual-dependent parts]
+3. **Outro** ([M:SS]): [key takeaway + CTA to the YouTube video for visual content]
 
-**Adaptation notes**: [What was changed from video format and why]
-
----
+**Adaptation notes**: [what changed from video format and why]
 
 ### 7. Community Post (Same-Day Publish)
 
-**Image concept**: [Description — poll option / key frame / behind-the-scenes]
-**Caption**:
-> [Caption text — 2-3 sentences max]
-> [CTA driving to video]
+**Image concept**: [poll option / key frame / behind-the-scenes]
+**Caption**: > [2-3 sentences + CTA driving to the video]
 
-**Post type**: [Image / Poll / Text]
-**Timing**: Publish within 1 hour of video going live.
+**Post type**: [Image / Poll / Text] | **Timing**: within 1 hour of the video going live
 ```
 
 ## Quality Criteria
 
 - Each platform's content is natively formatted, not a copy-paste of the transcript
-- Shorts clips have genuine standalone value — they make sense without watching the full video
-- Shorts hooks are rewritten for vertical scroll-stop, not just lifted from the video
-- Blog post includes specific embed timestamps and targets a real SEO keyword
+- Shorts clips have genuine standalone value — they make sense without the full video
+- Shorts hooks are rewritten for vertical scroll-stop, not lifted from the video
+- Blog post has specific embed timestamps and targets a real SEO keyword
 - LinkedIn tone is professional and insight-driven, never clickbaity
-- Every tweet in the thread is under 280 characters and delivers independent value
-- Email newsletter is a distillation (200 words), not a summary of the entire video
-- Podcast outline explicitly addresses visual-dependent segments with verbal alternatives
-- Community post is designed for same-day publishing to boost algorithm signals
-- All CTAs link back to the original video with appropriate context per platform
+- Every tweet is under 280 characters and delivers independent value
+- Email is a 200-word distillation, not a summary of the whole video
+- Podcast outline explicitly handles visual-dependent segments with verbal alternatives
+- Community post designed for same-day publishing
+- All CTAs link back to the original video with platform-appropriate context
+- No watermarks on any cross-posted content — the algorithm suppresses them
