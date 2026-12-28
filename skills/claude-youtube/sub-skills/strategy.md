@@ -22,7 +22,7 @@ Do **not** load `references/algorithm-guide.md`, `references/analytics-guide.md`
 `templates/*-channel.md`; all superseded.
 
 **Data retrieval:** default path `references/integrations/fallbacks.md` — reference benchmarks
-plus WebSearch. **DataForSEO** (when present, ~$0.03 / 8-12 calls): niche viability across 10-15
+plus free-web-search. **DataForSEO** (when present, ~$0.03 / 8-12 calls): niche viability across 10-15
 keywords (high volume + informational intent is a strong niche signal) · competition depth on 3-5
 core keywords (mega-channel dominance vs diversity) · 12-month trend direction · pillar clusters
 · CPC as a CPM proxy. Tool names and costs: `references/integrations/dataforseo.md`.

@@ -58,7 +58,7 @@ synthesises. Outlier definition and the 3-10x range: grep `references/data/bench
 `references/algorithm-guide.md`; both superseded.
 
 **Data retrieval:** default path `references/integrations/fallbacks.md` —
-`execution/search_competitor_videos.py` (100 quota units per search) plus WebSearch. No API
+`execution/search_competitor_videos.py` (100 quota units per search) plus free-web-search. No API
 exposes competitor private analytics; estimate from public signals and mark it.
 
 **DataForSEO** (when present, primary source, ~$0.02 / 6-10 calls): SERP mapping per competitor

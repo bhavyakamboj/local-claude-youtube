@@ -28,7 +28,7 @@ synergy analysis, and niche-specific CTR benchmarks.
 Do **not** read `references/thumbnail-ctr-guide.md` or `references/seo-playbook.md`; both are
 superseded.
 
-**Data retrieval:** default path is `references/integrations/fallbacks.md` — WebSearch
+**Data retrieval:** default path is `references/integrations/fallbacks.md` — free-web-search
 `[keyword] youtube` and review thumbnail patterns manually. When DataForSEO is available,
 `serp_youtube_organic_live_advanced` returns competitor `thumbnail_url` fields (use
 `serp_youtube_video_info_live_advanced` on the top 3-5 to check whether dominant thumbnails

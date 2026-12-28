@@ -25,7 +25,7 @@ different psychological mechanism, rated for drop-off risk and optimised traffic
 Do **not** read `references/retention-scripting-guide.md`; it is superseded.
 
 **Data retrieval:** default path is `references/integrations/fallbacks.md` (yt-dlp →
-execution scripts → WebSearch → manual). When DataForSEO is available, its `## Sub-Skill ->
+execution scripts → free-web-search → manual). When DataForSEO is available, its `## Sub-Skill ->
 DataForSEO Module Mapping` table names the modules this skill uses; top-ranking video titles
 for the keyword come from `serp_youtube_organic_live_advanced`.
 

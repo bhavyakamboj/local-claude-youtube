@@ -79,8 +79,8 @@ cross-referenced by name.
 | `SKILL.md` lines 193–210 (script credentials + quota table) | ~450 | `integrations/fallbacks.md` (866) |
 | DataForSEO fallback prose duplicated across 9 sub-skills | — | `integrations/fallbacks.md` (consolidated) |
 
-`fallbacks.md` is the new default path: yt-dlp → execution scripts → WebSearch → manual
-user input, with a per-need fallback table for the DataForSEO-absent case and the quota
+`fallbacks.md` is the new default path: yt-dlp → execution scripts → `free-web-search` →
+manual user input, with a per-need fallback table for the DataForSEO-absent case and the quota
 guardrails. The two MCP files are conditional loads, read only after a tool call succeeds.
 
 ### New: `templates/CHANNEL_TEMPLATE_SKELETON.md` (627 tok) + `templates/channel_profiles.yaml` (9,178 tok)

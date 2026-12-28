@@ -107,7 +107,7 @@ The skill works without API credentials by accepting manual data input. For auto
 
 ### Optional: DataForSEO MCP (for live keyword/trend data)
 
-When configured, the skill uses live data for keyword research, YouTube SERP analysis, trend intelligence, and competitive research. Without it, the skill falls back to WebSearch.
+When configured, the skill uses live data for keyword research, YouTube SERP analysis, trend intelligence, and competitive research. For web-search fallback, install the `free-web-search` skill from [vksco/free-web-search](https://github.com/vksco/free-web-search). If it is not installed, the skill asks you to install it rather than using built-in WebSearch.
 
 Add to `~/.claude/settings.json` under `mcpServers`:
 

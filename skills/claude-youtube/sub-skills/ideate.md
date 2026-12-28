@@ -27,7 +27,7 @@ straight from ideation to production.
 Do **not** load `references/algorithm-guide.md`, `references/seo-playbook.md`, or
 `references/analytics-guide.md`; all superseded.
 
-**Data retrieval:** default path `references/integrations/fallbacks.md` — WebSearch "[niche]
+**Data retrieval:** default path `references/integrations/fallbacks.md` — free-web-search "[niche]
 trending topics" plus Google Trends with the YouTube Search filter. **DataForSEO** (when present,
 batch all keywords, ~$0.01 / 5-8 calls):
 

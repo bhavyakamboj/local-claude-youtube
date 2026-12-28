@@ -29,7 +29,7 @@ Do **not** load `references/analytics-guide.md` or `references/algorithm-guide.m
 superseded.
 
 **Data retrieval:** default path is `references/integrations/fallbacks.md` — the user's own
-data plus WebSearch for contextual benchmarks. `execution/fetch_video_analytics.py` (~5 quota
+data plus free-web-search for contextual benchmarks. `execution/fetch_video_analytics.py` (~5 quota
 units, OAuth, own channel only) when credentials exist. When DataForSEO is present, expect
 ~$0.008 (2-4 calls):
 
