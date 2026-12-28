@@ -1,4 +1,4 @@
-# Fallback Paths: Execution Scripts, WebSearch & Manual Input
+# Fallback Paths: Execution Scripts, Free Web Search & Manual Input
 
 The default path for every sub-skill. Read this instead of the MCP integration files when
 the optional servers are not configured.
@@ -8,8 +8,11 @@ the optional servers are not configured.
 1. **`yt-dlp`** -- free, no API key. Prefer it for any YouTube metadata, transcripts, or
    channel info the execution scripts cannot supply.
 2. **Execution scripts** in `execution/` -- YouTube Data API v3, costs Data API quota.
-3. **WebSearch** -- for SERP-shaped research when DataForSEO is unavailable.
-4. **Manual input from the user** -- last resort; ask them to paste YouTube Studio numbers.
+3. **`free-web-search` skill** -- for web research when DataForSEO is unavailable.
+   Check whether it is installed locally. If absent, ask the user to install it from
+   https://github.com/vksco/free-web-search; do not use built-in WebSearch.
+4. **Manual input from the user** -- ask them to paste YouTube Studio numbers when
+   web research is not required or they do not want to install the skill.
 
 Never block a workflow because an optional MCP server is unavailable.
 
@@ -19,11 +22,11 @@ When a DataForSEO tool call fails or the tool is absent:
 
 | Need | Fallback |
 |------|----------|
-| YouTube SERP for a keyword | WebSearch `[keyword] youtube`, then review the top results manually for view counts, title patterns, and Shorts vs long-form mix |
+| YouTube SERP for a keyword | `free-web-search` `[keyword] youtube`, then review the top results manually for view counts, title patterns, and Shorts vs long-form mix |
 | Search volume / difficulty / intent | Google Trends (YouTube Search filter) for direction; `references/data/benchmarks.yaml` for niche benchmarks |
 | Trend seasonality | Google Trends manually; label the output as directional, not measured |
 | Video metadata / comments / transcript | `execution/fetch_channel_data.py`, `execution/search_competitor_videos.py`, `execution/fetch_transcript.py` |
-| Competitor thumbnails | WebSearch `[keyword] youtube` and manually review thumbnail patterns |
+| Competitor thumbnails | `free-web-search` `[keyword] youtube` and manually review thumbnail patterns |
 
 State in the output which inputs are measured versus estimated.
 

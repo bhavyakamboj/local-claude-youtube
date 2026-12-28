@@ -28,7 +28,7 @@ and cadence into a ready-to-execute publishing schedule.
 Do **not** load `references/algorithm-guide.md` or `references/seo-playbook.md`; both are
 superseded.
 
-**Data retrieval:** default path is `references/integrations/fallbacks.md` — WebSearch for
+**Data retrieval:** default path is `references/integrations/fallbacks.md` — free-web-search for
 seasonal trends plus the reference seasonality data. When DataForSEO is present, expect ~$0.008
 (3-5 calls): `kw_data_google_trends_explore` on core keywords for the target month's seasonal
 peaks and valleys, `kw_data_google_ads_search_volume` on all planned keywords to front-load

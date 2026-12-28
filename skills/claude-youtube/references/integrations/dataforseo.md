@@ -2,7 +2,7 @@
 
 Live YouTube data via the DataForSEO MCP server. When available, youtube skills use these
 tools for real keyword metrics, YouTube SERP analysis, video intelligence, trend data, and
-competitive research. Falls back to WebSearch + execution scripts when unavailable.
+competitive research. Falls back to the `free-web-search` skill + execution scripts when unavailable.
 
 **Load this file only when a DataForSEO tool call has already succeeded.** If no DataForSEO
 tool is present in the session, skip it and use the fallback path in
@@ -11,13 +11,15 @@ tool is present in the session, skip it and use the fallback path in
 ## Detection & Fallback
 
 Before using DataForSEO tools, check availability by calling any tool (e.g.,
-`serp_youtube_organic_live_advanced`). If the call fails or the tool is not found, fall
-back to WebSearch and execution scripts for that step.
+`serp_youtube_organic_live_advanced`). If the call fails or the tool is not found, use the `free-web-search` skill and
+execution scripts for that step. If `free-web-search` is not installed locally,
+ask the user to install it from https://github.com/vksco/free-web-search; do not
+use built-in WebSearch.
 
 **Pattern:**
 1. Attempt DataForSEO tool call
 2. If successful -> use live data
-3. If unavailable -> fall back to WebSearch + execution scripts
+3. If unavailable -> use `free-web-search` + execution scripts
 4. Never block a workflow because DataForSEO is unavailable
 
 ## Default Parameters

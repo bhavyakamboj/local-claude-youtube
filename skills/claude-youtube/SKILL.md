@@ -15,7 +15,6 @@ tools:
   - Read
   - Write
   - Bash
-  - WebSearch
   - Edit
   - Grep
   - Glob
@@ -63,8 +62,7 @@ from `templates/channel_profiles.yaml`. Never open `templates/*-channel.md`.
 
 **Never run more than 2 agents at once.** `audit` and `competitor` use
 2×2 Map-Reduce: coordinator brief → batch of 2 → merge → batch of 2 → merge.
-Each worker gets only its own slices and returns ≤1,200 tokens. All other
-sub-skills run inline. No Agent tool → run the dimensions sequentially.
+Workers use only their slices and return ≤1,200 tokens; otherwise run inline.
 
 ## References — Range-Read, Never Whole Files
 
@@ -82,10 +80,12 @@ reads are correct only when no heading is named. Cuts slice cost ~64%.
 Numbers live in `references/data/benchmarks.yaml` — grep by key, never read
 whole. MCP tool details live in `references/integrations/`, loaded only when
 that tool is present; the default data path is
-`references/integrations/fallbacks.md` (yt-dlp → execution scripts →
-WebSearch → ask the user). Never load a superseded guide named in a
-sub-skill's "do not load" line. Scripts need `YOUTUBE_API_KEY` (plus OAuth
-for analytics); if absent, ask the user to paste data rather than failing.
+`references/integrations/fallbacks.md`. For web research, use the locally
+installed `free-web-search` skill; if it is unavailable, ask the user to
+install it from https://github.com/vksco/free-web-search. Do not use built-in
+WebSearch or load superseded guides named in sub-skill exclusions. Scripts
+need `YOUTUBE_API_KEY` (plus OAuth for analytics); if absent, ask the user to
+paste data rather than failing.
 
 ## Quality Gates
 
