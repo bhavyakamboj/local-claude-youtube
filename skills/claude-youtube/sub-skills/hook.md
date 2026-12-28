@@ -17,10 +17,10 @@ different psychological mechanism, rated for drop-off risk and optimised traffic
 
 | Need | Load |
 |------|------|
-| Hook structure, benchmarks, promise delivery | `references/scripting/hooks-benchmarks.md` (475 tok) — read the `## Hook Structure`, `## Hook Benchmarks`, and `## Deliver on the Promise` sections |
+| Hook structure, benchmarks, promise delivery | `references/scripting/hooks-benchmarks.md` (475 tok) — read the `## Hook Structure (First 30 Seconds)`, `## Hook Benchmarks`, and `## Deliver on the Promise Immediately` sections |
 | Pattern interrupt types, hook window by format | `references/scripting/retention-patterns.md` → `## Pattern Interrupts` and `## Optimal Video Length by Format` |
 | Channel-archetype hook style + delivery window | `templates/channel_profiles.yaml` → the matching profile's `hook` block |
-| Hook benchmark numbers only | Grep `references/data/benchmarks.yaml` for `hook_benchmarks` |
+| Hook benchmark numbers only | Grep `references/data/benchmarks.yaml` for `hook_benchmarks` (under `retention:`) |
 
 Do **not** read `references/retention-scripting-guide.md`; it is superseded.
 

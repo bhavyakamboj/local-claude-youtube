@@ -36,12 +36,12 @@ ctr:
     entertainment: "6.0%"
     finance_business: "5.5%"
     education: "4.5%"
-  by_traffic_source:  # [2025] focus-digital-dec-2025 -> references/algorithm/ctr-benchmarks.md
+  by_traffic_source:  # [2025] focus-digital-dec-2025 -> references/algorithm/ctr-avd-weights.md
     search: "12.5%"
     suggested: "9.5%"
     browse: "3.5%"
     external: "2.8%"
-  performance_tiers:  # -> references/algorithm/ctr-benchmarks.md
+  performance_tiers:  # -> references/thumbnail/ctr-benchmarks.md
     below_3pct: "fix needed"
     "4-6%": "average"
     "7-10%": "good"
@@ -53,14 +53,14 @@ ctr:
   mobile: "70%+ of views come from mobile devices"
 
 retention:
-  avd:  # retention-rabbit -> references/algorithm/avd-weights.md
+  avd:  # retention-rabbit -> references/algorithm/ctr-avd-weights.md
     average_avd: "23.7%"
     videos_above_50pct_avd: "16.8%"
     deprioritized_below: "40% AVD"
     recommendation_multiplier: "50%+ AVD = 3x more likely to be recommended"
     above_40pct_beats: "83% of channels"
   platform_avg_retention: "~30% (education how-tos average 42.1%, highest of any format)"
-  hook_benchmarks:  # -> references/scripting/retention-benchmarks.md
+  hook_benchmarks:  # -> references/scripting/hooks-benchmarks.md
     lost_first_10s: "20%"
     lost_first_60s: "55%"
     value_prop_in_15s: "+18% retention at 1-minute mark"
@@ -110,7 +110,7 @@ shorts:  # -> references/shorts/*.md
     completion: "70%+ = aggressive promotion (90%+ exceptional)"
     viewed_vs_swiped: "75%+ good; below 50% = broken hook; below 60% = test new opening"
     loops: "avg % viewed >100% = loops (viral quality); heavily weighted"
-  format:  # -> references/shorts/format-specs.md
+  format:  # -> references/shorts/format-seo.md
     max_length: "3 min (Oct 2024)"
     sweet_spot: "15-60 seconds"
     bimodal_peaks: "13s (completion) or 60s (revenue); 35B-views study"
