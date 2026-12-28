@@ -90,8 +90,8 @@ cp -r claude-youtube/skills/claude-youtube ~/.claude/skills/claude-youtube
 Or symlink for development:
 
 ```bash
-git clone https://github.com/AgriciDaniel/claude-youtube.git ~/claude-youtube
-ln -s ~/claude-youtube/skills/claude-youtube ~/.claude/skills/claude-youtube
+git clone https://github.com/bhavyakamboj/local-claude-youtube.git ~/local-claude-youtube
+ln -s ~/local-claude-youtube/skills/claude-youtube ~/.claude/skills/claude-youtube
 ```
 
 ### Optional: YouTube API (for live channel data)
