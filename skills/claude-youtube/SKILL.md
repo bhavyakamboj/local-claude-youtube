@@ -10,6 +10,7 @@ description: >
   "CTR", "retention", "monetize", "script", "hook", "upload", "youtube
   audit", "video ideas", "content calendar", "competitor analysis",
   "repurpose video", "youtube seo", "youtube strategy", "youtube analytics".
+argument-hint: "<audit|seo|script|hook|thumbnail|strategy|calendar|shorts|analyze|repurpose|monetize|competitor|metadata|ideate> [niche | channel URL/@handle | topic]"
 tools:
   - Read
   - Write
