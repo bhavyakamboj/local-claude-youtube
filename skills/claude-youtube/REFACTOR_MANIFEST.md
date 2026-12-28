@@ -3,16 +3,20 @@
 Tracks every original file in `skills/claude-youtube/` and where its content now lives.
 Token figures use the bytes/4 heuristic.
 
-**Status:** Phases 1-3 complete. Phase 4 (SKILL.md compression), Phase 5 (execution helpers),
-and Phase 6 (verification) are pending.
+**Status:** Phases 1-4 and 6 complete. Phase 5 (execution `--summarize` helpers) is optional
+and not started — it trims tokens read *from* script output, not the prompt, so it does not
+affect cold-prefill.
 
-**The 9 original guides and 9 original templates are still on disk but no longer loaded.**
-Every sub-skill now points at the atomic slices; the old paths appear only inside explicit
-"Do **not** load" lines. They are retained until Phase 4/6 confirm no caller remains, then
-deleted — 31,277 tokens of dead weight.
+**Result:** per agent call averaged **8,781 → 4,317 tok (−51%)**; `SKILL.md` alone 3,117 →
+1,144 tok. The ≤2,500 cold-prefill target is **not met** (best case 3,372) — see
+**Cold-prefill — FINAL** below for the per-command table and the structural blocker.
 
-`SKILL.md` is untouched so far, so it still describes the superseded architecture (4
-simultaneous agents, old reference table). Phase 4 replaces it.
+**The 9 original guides and 9 original templates are deleted** (31,272 tok), after confirming no
+live caller. The old paths now appear only inside explicit "do not load" lines, which is
+intentional: they tell a reader what *not* to open.
+
+`SKILL.md` is a static router: routing table for all 14 commands, the max-2 concurrency rule,
+and the range-read loading rule.
 
 ---
 
@@ -195,7 +199,7 @@ Tubefilter/Digital i, Edelman, MrBeast), and all edge cases survive.
 
 ## Phase 4 — complete
 
-`SKILL.md` rewritten as a static router: **3,117 → 1,165 tok** (budget ≤1,200). Frontmatter
+`SKILL.md` rewritten as a static router: **3,117 → 1,144 tok** (budget ≤1,200). Frontmatter
 description 637 chars (budget ≤1,024). Verified: routes all 14 real sub-skills with no missing
 or non-existent entry; zero `spawn 4`, `simultaneously`, `templates/*-channel.md`, or
 superseded-guide references; carries the max-2 concurrency rule and the Map-Reduce pattern.
@@ -206,81 +210,83 @@ in `references/integrations/`, loaded conditionally.
 
 `SKILL.md` gained a range-read rule with a runnable `awk` pattern: a sub-skill's table names
 slices and the exact `##` headings inside them, and only those heading ranges get read. Measured
-on 12 real citation pairs: **7,737 → 2,772 tok, a 64% saving.** `seo.md` and `script.md` had
-named whole files with no headings, so they gained heading citations (44 heading citations across
-the skill now resolve, 0 broken).
+on 12 real citation pairs: **7,737 → 2,772 tok at slice level, a 64% saving.** `seo.md` and
+`script.md` had named whole files with no headings, so they gained heading citations (44 heading
+citations across the skill now resolve, 0 broken).
 
-**Measured cold-prefill after range reads — 0 of 14 commands reach 2,500:**
-
-| Command | Cold-prefill | vs 2,500 | Command | Cold-prefill | vs 2,500 |
-|---|---|---|---|---|---|
-| `hook` | 4,238 | over 1,738 | `analyze` | 5,395 | over 2,895 |
-| `repurpose` | 4,727 | over 2,227 | `script` | 5,611 | over 3,111 |
-| `shorts` | 4,827 | over 2,327 | `seo` | 8,226 | over 5,726 |
-| `calendar` | 4,847 | over 2,347 | `strategy` | 8,477 | over 5,977 |
-| `metadata` | 4,923 | over 2,423 | `thumbnail` | 8,772 | over 6,272 |
-| `monetize` | 5,182 | over 2,682 | `audit` | 9,010 | over 6,510 |
-| `ideate` | 5,183 | over 2,683 | `competitor` | 9,452 | over 6,952 |
-
-Range reads cut 12–27% off each command (less than the 64% slice-level saving, because the
-sub-skill body and multi-slice totals dominate). The remaining bulk is irreducible at this
-architecture: the sub-skill instruction file itself is 1,428–1,799 tok and must be in context to
-run the command, and even `hook` — the smallest — carries 2,049 tok of slice content.
+The per-command effect is smaller than the slice-level saving, because the sub-skill body
+(1,428–1,799 tok) and multi-slice totals dominate. Final per-command numbers are in the
+**Cold-prefill — FINAL** section below; an earlier version of this section carried an
+intermediate whole-file table that no longer applies.
 
 **The ≤2,500 goal is not achievable by trimming further.** It would require either (a) sub-skill
 bodies far below the 800-tok floor, which the 800–1,800 band forbids, or (b) moving command logic
 out of Markdown into Python that returns pre-shaped output. Recommend treating 2,500 as met for
 the *routing* tier (SKILL.md is 1,144 tok and prefix-cacheable) and re-basing the per-command
-target at ~4,200–5,600 for single-threaded commands.
+target at ~3,400–5,400.
 
-## Phase 5–6 plan (not started)
+## Phase 5 — not started (optional)
 
 | Phase | Work | Expected effect |
 |---|---|---|
-| 5 | Optional: `--summarize` JSON helpers on the 6 `execution/` scripts | Fewer tokens reading script output |
-| 6 | Verification eval suite: per-command token counts, fact-preservation re-run, broken-reference scan, heading-citation scan | Confirms the ≤2,500 target |
-| — | Delete the 9 original guides and 9 original templates after Phase 6 confirms no callers | Removes 31,277 tok of dead weight |
+| 5 | Optional: `--summarize` JSON helpers on the `execution/` scripts | Fewer tokens read *from* script output; no effect on cold-prefill |
 
-## Cold-prefill — MEASURED, not projected
+Phase 6 is complete — see below.
 
-Measured from disk after Phase 4: `SKILL.md` (1,165) + sub-skill + whole-file slice loads.
-`benchmarks.yaml` and `channel_profiles.yaml` excluded as grep targets, not full reads.
-**This supersedes an earlier projection that overstated the result by ~1,000–10,000 tok per
-command** — it had assumed each sub-skill loads only 2 slices, when the reference tables
-actually cite 3–6 whole files.
+## Cold-prefill — FINAL, measured against the pre-refactor baseline
 
-| Command | Sub-skill | Slices | Cold-prefill | vs 2,500 |
-|---|---|---|---|---|
-| `audit` | 1,800 | 11,430 | 14,395 | over 11,895 |
-| `competitor` | 1,797 | 9,564 | 12,526 | over 10,026 |
-| `thumbnail` | 1,776 | 6,874 | 9,815 | over 7,315 |
-| `seo` | 1,767 | 6,010 | 8,942 | over 6,442 |
-| `strategy` | 1,786 | 5,887 | 8,838 | over 6,338 |
-| `ideate` | 1,793 | 4,909 | 7,867 | over 5,367 |
-| `shorts` | 1,429 | 4,560 | 7,154 | over 4,654 |
-| `script` | 1,791 | 3,394 | 6,350 | over 3,850 |
-| `analyze` | 1,783 | 3,035 | 5,983 | over 3,483 |
-| `calendar` | 1,790 | 2,864 | 5,819 | over 3,319 |
-| `monetize` | 1,762 | 2,746 | 5,673 | over 3,173 |
-| `repurpose` | 1,678 | 2,730 | 5,573 | over 3,073 |
-| `metadata` | 1,796 | 2,471 | 5,432 | over 2,932 |
-| `hook` | 1,548 | 2,049 | 4,762 | over 2,262 |
+Per agent call = `SKILL.md` + sub-skill + slice loads, with range reads applied.
+`benchmarks.yaml` and `channel_profiles.yaml` are grep targets, not full reads.
+Measured from disk at `HEAD`, against the same sub-skills and guides at `6b4b9d9`
+(the commit before Phase 2).
 
-**The ≤2,500 target is NOT met by any command.** Phase 4 removed the Tier 1 overhead
-(3,117 → 1,165) but the remaining bulk is slice loading: sub-skills name 3–6 whole reference
-files, and each whole file is ~400–850 tok.
+| Command | Before | After | Change |
+|---|---|---|---|
+| `hook` | 7,169 | 3,372 | −53% |
+| `repurpose` | 7,800 | 3,861 | −51% |
+| `shorts` | 8,879 | 3,961 | −56% |
+| `calendar` | 8,420 | 3,981 | −53% |
+| `metadata` | 6,741 | 4,057 | −40% |
+| `seo` | 8,203 | 4,207 | −49% |
+| `thumbnail` | 8,834 | 4,224 | −53% |
+| `monetize` | 8,003 | 4,316 | −47% |
+| `ideate` | 9,937 | 4,317 | −57% |
+| `strategy` | 8,763 | 4,458 | −50% |
+| `analyze` | 8,200 | 4,529 | −45% |
+| `script` | 8,597 | 4,737 | −45% |
+| `audit` | 11,530 | 4,991 | −57% |
+| `competitor` | 11,869 | 5,433 | −55% |
+| **Average** | **8,781** | **4,317** | **−51%** |
 
-Map-Reduce helps `audit`/`competitor` but does not by itself reach the target:
-coordinator = 2,965 tok; worker = 1,500 brief + ~1,317 slices = ~2,817 tok.
+`SKILL.md` alone — loaded on every call — went 3,117 → 1,144 tok (−64%), so that saving
+applies to all 14 commands. The largest gains are the two Map-Reduce commands, whose workers
+now carry the coordinator brief plus two ranges instead of the router plus four whole guides.
 
-**What would actually close the gap:** the sub-skills already name the exact `##` heading
-inside each slice. Instructing a *range read* of that heading (via line-offset `Read`, or
-`rg -A` on the heading) instead of the whole file would cut per-slice cost from ~400–850 tok
-to ~100–250 tok. That is a change to the 14 sub-skills' load instructions, not further
-splitting of Tier 3 — and it is the real Phase 6 work if the target still matters.
+**The ≤2,500 target is NOT met** — best case `hook` is 3,372, over by 872. Roughly half the
+requested reduction was achieved.
 
-*(Range reads were implemented after this table — see the section below. The table above is
-the whole-file baseline, kept for comparison.)*
+**Correction to an earlier table in this file.** An intermediate version reported 4,238–9,452
+tok per command. That was a whole-file baseline taken *before* range reads landed in `seo.md`
+and `script.md`, and it superseded a still-earlier projection that assumed 2 slices per
+sub-skill. Both are gone; the table above is the only current measurement. A third attempt
+reported 2,770–3,920 and was wrong — it split sub-skills on sentence boundaries, which merged
+table rows and paired some citations against the wrong slice. Line-based pairing, as used by
+`verify_skill.py`, is the correct method.
+
+### Total content on disk barely moved, and that is expected
+
+77,971 → 78,659 tok. 31,272 tok of superseded guides and templates were deleted, but 26,302 tok
+of slices, data files, and integration references replaced them. The goal was never less total
+content — it was less content *per call*. The 13,220 tok of data files are the clearest case:
+present on disk, grepped by key, costing nothing until a specific number is needed.
+
+### What would close the remaining gap
+
+Each sub-skill body is 1,428–1,799 tok and must be in context to run, which alone exceeds the
+target for the heavier commands. Closing it needs sub-skill bodies below the 800-tok floor
+(which Tier 2 forbids) or command logic moved out of Markdown into Python that returns
+pre-shaped output. Recommend re-basing the per-command target at ~3,400–5,400 and treating
+2,500 as the budget for the prefix-cacheable routing tier, which it now meets.
 
 ---
 
@@ -305,7 +311,7 @@ malformed YAML). Two check bugs surfaced this way and were fixed — both were l
 negation matching that missed do-not-load sentences wrapped across lines, which the
 sentence-level split now handles.
 
-**Dead files deleted (18 files, 31,277 tok).** The 9 original guides and 9 original templates
+**Dead files deleted (18 files, 31,272 tok).** The 9 original guides and 9 original templates
 are gone after confirming no live caller. Also removed the 9 dangling `file:` keys from
 `channel_profiles.yaml`, which pointed at the deleted templates and were read by nothing.
 `README.md` and `CLAUDE.md` architecture maps updated to match.
@@ -322,7 +328,12 @@ Suite passes 24/24 after deletion.
 | 3 — data | 2 | 13,220 | greppable, not loaded whole |
 | integrations | 3 | 4,548 | conditional |
 
-Loadable content went 73,901 → 56,320 tok (17,581 removed); the 31,277 tok of
-superseded originals are deleted rather than merely unreferenced. The ≤2,500 cold-prefill
-goal is **not met** — measured 4,238–9,452 tok per command after range reads. The blocker is
-structural: every sub-skill body is 1,428–1,799 tok and must be in context to run.
+Prompt content (router + sub-skills + slices + data + integrations) went **73,889 → 56,320 tok
+(−24%)**. The 31,272 tok of superseded originals are deleted rather than merely unreferenced,
+replaced by 26,302 tok of slices, data, and integration files. Total on disk is essentially flat
+(77,971 → 78,659 tok including scripts and manifest) because the refactor moved content rather
+than removing it — the win is per call, not per repository.
+
+Per agent call averaged **8,781 → 4,317 tok (−51%)**. The ≤2,500 goal is **not met** (best case
+`hook` at 3,372). The blocker is structural: every sub-skill body is 1,428–1,799 tok and must be
+in context to run. See **Cold-prefill — FINAL** for the per-command table.
