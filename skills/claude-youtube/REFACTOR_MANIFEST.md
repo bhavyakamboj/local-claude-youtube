@@ -193,30 +193,57 @@ Tubefilter/Digital i, Edelman, MrBeast), and all edge cases survive.
 
 ---
 
-## Phase 4–6 plan (not started)
+## Phase 4 — complete
+
+`SKILL.md` rewritten as a static router: **3,117 → 1,165 tok** (budget ≤1,200). Frontmatter
+description 637 chars (budget ≤1,024). Verified: routes all 14 real sub-skills with no missing
+or non-existent entry; zero `spawn 4`, `simultaneously`, `templates/*-channel.md`, or
+superseded-guide references; carries the max-2 concurrency rule and the Map-Reduce pattern.
+Removed ~1,900 tok of stale MCP and script prose; DataForSEO/NanoBanana detail now lives only
+in `references/integrations/`, loaded conditionally.
+
+## Phase 5–6 plan (not started)
 
 | Phase | Work | Expected effect |
 |---|---|---|
-| 4 | Compress `SKILL.md` to ≤1,200 tok, static and byte-identical for prefix caching: routing table for 14 commands, max-2 concurrency rule, ≤1,024-char frontmatter description, atomic reference table, script/MCP prose removed | Tier 1 cache hit on every call; removes the ~1,900 tok of stale MCP and script prose |
 | 5 | Optional: `--summarize` JSON helpers on the 6 `execution/` scripts | Fewer tokens reading script output |
-| 6 | Verification eval suite: per-command token counts, fact-preservation re-run, broken-reference scan, and a check that no sub-skill still cites an old guide | Confirms the ≤2,500 target |
+| 6 | Verification eval suite: per-command token counts, fact-preservation re-run, broken-reference scan, heading-citation scan | Confirms the ≤2,500 target |
 | — | Delete the 9 original guides and 9 original templates after Phase 6 confirms no callers | Removes 31,277 tok of dead weight |
 
-## Cold-prefill projection
+## Cold-prefill — MEASURED, not projected
 
-Per-command cold-prefill after Phase 3, assuming SKILL.md is compressed to the 1,200-token
-target in Phase 4:
+Measured from disk after Phase 4: `SKILL.md` (1,165) + sub-skill + whole-file slice loads.
+`benchmarks.yaml` and `channel_profiles.yaml` excluded as grep targets, not full reads.
+**This supersedes an earlier projection that overstated the result by ~1,000–10,000 tok per
+command** — it had assumed each sub-skill loads only 2 slices, when the reference tables
+actually cite 3–6 whole files.
 
-| Command | SKILL.md | Sub-skill | Slices loaded | Projected |
+| Command | Sub-skill | Slices | Cold-prefill | vs 2,500 |
 |---|---|---|---|---|
-| `hook` | 1,200 | 1,535 | 1,181 (2 slices) + benchmarks grep | ~3,900 |
-| `shorts` | 1,200 | 1,428 | 1,191 (2 slices) | ~3,800 |
-| `seo` | 1,200 | 1,767 | 1,601 (3 slices) | ~4,600 |
-| `audit` (coordinator) | 1,200 | 2,056 | ~400 (merge only) | ~3,700 |
-| `audit` (worker) | 0 | brief 1,500 | ~1,100 (2 slices) | ~2,600 |
-| `competitor` (worker) | 0 | brief 1,500 | ~1,250 (2 slices) | ~2,750 |
+| `audit` | 1,800 | 11,430 | 14,395 | over 11,895 |
+| `competitor` | 1,797 | 9,564 | 12,526 | over 10,026 |
+| `thumbnail` | 1,776 | 6,874 | 9,815 | over 7,315 |
+| `seo` | 1,767 | 6,010 | 8,942 | over 6,442 |
+| `strategy` | 1,786 | 5,887 | 8,838 | over 6,338 |
+| `ideate` | 1,793 | 4,909 | 7,867 | over 5,367 |
+| `shorts` | 1,429 | 4,560 | 7,154 | over 4,654 |
+| `script` | 1,791 | 3,394 | 6,350 | over 3,850 |
+| `analyze` | 1,783 | 3,035 | 5,983 | over 3,483 |
+| `calendar` | 1,790 | 2,864 | 5,819 | over 3,319 |
+| `monetize` | 1,762 | 2,746 | 5,673 | over 3,173 |
+| `repurpose` | 1,678 | 2,730 | 5,573 | over 3,073 |
+| `metadata` | 1,796 | 2,471 | 5,432 | over 2,932 |
+| `hook` | 1,548 | 2,049 | 4,762 | over 2,262 |
 
-**The Map-Reduce split is what makes the target reachable for `audit` and `competitor`:** each
-worker sees the ≤1,500-token brief plus two slices, not SKILL.md plus the coordinator plus four
-guides. Single-threaded commands sit above 2,500 because their sub-skill and slices are both
-large; closing that gap is Phase 4's job (SKILL.md 3,117 → 1,200) and, if still short, Phase 5.
+**The ≤2,500 target is NOT met by any command.** Phase 4 removed the Tier 1 overhead
+(3,117 → 1,165) but the remaining bulk is slice loading: sub-skills name 3–6 whole reference
+files, and each whole file is ~400–850 tok.
+
+Map-Reduce helps `audit`/`competitor` but does not by itself reach the target:
+coordinator = 2,965 tok; worker = 1,500 brief + ~1,317 slices = ~2,817 tok.
+
+**What would actually close the gap:** the sub-skills already name the exact `##` heading
+inside each slice. Instructing a *range read* of that heading (via line-offset `Read`, or
+`rg -A` on the heading) instead of the whole file would cut per-slice cost from ~400–850 tok
+to ~100–250 tok. That is a change to the 14 sub-skills' load instructions, not further
+splitting of Tier 3 — and it is the real Phase 6 work if the target still matters.
