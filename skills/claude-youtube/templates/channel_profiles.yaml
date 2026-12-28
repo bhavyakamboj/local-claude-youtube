@@ -19,7 +19,6 @@ meta:
 profiles:
 
   education:
-    file: templates/education-channel.md
     one_liner: "How-to guides, explainers, mini-courses -- the highest-retention format on YouTube"
     dna: >
       Wins on utility density. Viewers watch longer (42.1% retention vs ~30% platform
@@ -45,7 +44,6 @@ profiles:
     failures: ["Lecture mode -- talking AT the viewer", "Ignoring chapters and Key Moments markup", "Over-investing in production, under-investing in volume"]
 
   entertainment:
-    file: templates/entertainment-channel.md
     one_liner: "Comedy, challenges, reactions, skits -- Browse Features dominant, maximum pattern-interrupt density"
     dna: >
       Lives and dies by CTR and early retention. Surfaces through Browse Features
@@ -72,7 +70,6 @@ profiles:
     failures: ["CTR collapse from repetitive thumbnails", "Chasing trends without a channel identity", "Revenue disappointment from low RPM leading to burnout"]
 
   tutorial:
-    file: templates/tutorial-channel.md
     one_liner: "Step-by-step walkthroughs, demos, software guides -- Search-dominant, Google dual-surface powerhouse"
     dna: >
       A Search machine. Ranks on YouTube search AND Google web results, making every
@@ -99,7 +96,6 @@ profiles:
     failures: ["Too broad -- covering too many unrelated tools/topics", "Missing chapters and timestamps", "Over-explaining basics in every video (link to a Beginner Setup video instead)"]
 
   vlog:
-    file: templates/vlog-channel.md
     one_liner: "Day-in-life, personal updates, journey documentation -- community-first, loyalty over reach"
     dna: >
       A relationship engine. The algorithm rewards it through Subscriptions feed and
@@ -126,7 +122,6 @@ profiles:
     failures: ["No narrative structure -- 'just filming my day'", "Inconsistent upload schedule breaking subscriber trust", "Refusing to evolve the format as your life changes"]
 
   review:
-    file: templates/review-channel.md
     one_liner: "Product reviews, comparisons, unboxings -- Search-dominant, shopping affiliate powerhouse"
     dna: >
       A purchase-decision engine. Viewers arrive with buying intent, making this the
@@ -154,7 +149,6 @@ profiles:
     failures: ["Only positive reviews -- audience loses trust", "Reviewing products nobody is searching for (check demand first)", "Missing the purchase window -- uploading months after launch"]
 
   commentary:
-    file: templates/commentary-channel.md
     one_liner: "News commentary, opinion pieces, cultural essays, reaction/analysis -- Browse Features dominant"
     dna: >
       A personality-driven opinion machine. The algorithm rewards high CTR
@@ -182,7 +176,6 @@ profiles:
     failures: ["Trending-only trap -- no evergreen, no compounding", "Personality fade -- copying other commentators instead of building a distinct voice", "Burnout from speed pressure (batch evergreen in slow news weeks, keep a 3-video buffer)"]
 
   niche_authority:
-    file: templates/niche-authority-channel.md
     one_liner: "Deep-dive single-topic expertise -- finance, business, tech, health, law, real estate, B2B"
     dna: >
       A keyword-compounding search engine disguised as a YouTube channel. The algorithm
@@ -210,7 +203,6 @@ profiles:
     failures: ["Niche too broad from day one -- YouTube can't classify it, Suggested never activates", "Expert's curse -- jargon and skipped fundamentals crater retention after minute 2", "Neglecting packaging for substance -- weak titles and plain thumbnails stop impressions"]
 
   personal_brand:
-    file: templates/personal-brand-channel.md
     one_liner: "Creator-as-brand, multi-format -- talking head, tutorials, vlogs, interviews, behind-the-scenes"
     dna: >
       A trust-building engine that monetises off-platform. The algorithm treats it as a
@@ -238,7 +230,6 @@ profiles:
     failures: ["Identity scatter -- too many topics, no positioning", "Ignoring the email list -- YouTube becomes the whole business", "Perfectionism paralysis -- publishing frequency drops below 8/month"]
 
   shorts_first:
-    file: templates/shorts-first-channel.md
     one_liner: "Primarily vertical short-form (<60 seconds) -- rapid-fire publishing, completion-rate optimised"
     dna: >
       A completion-rate machine inside a swipe-driven feed. The algorithm is fundamentally

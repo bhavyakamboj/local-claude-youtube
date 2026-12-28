@@ -5,8 +5,9 @@
 This repository contains **Claude YouTube**, a Claude Code skill for YouTube creators.
 It covers channel audits, video SEO, retention-engineered scripts, hook writing, thumbnail
 briefs, content strategy, Shorts optimization, analytics, monetization, competitor research,
-and cross-platform repurposing. 14 sub-skills, 9 reference guides, 9 channel templates,
-and 6 execution scripts.
+and cross-platform repurposing. 14 sub-skills, 27 atomic reference slices, 9 channel
+archetypes as data, and 6 execution scripts (including a verification suite).
+
 
 ## Architecture
 
@@ -19,15 +20,28 @@ claude-youtube/
       audit.md, seo.md, script.md, hook.md, thumbnail.md,
       strategy.md, calendar.md, shorts.md, analyze.md,
       repurpose.md, monetize.md, competitor.md, metadata.md, ideate.md
-    references/                      # 9 on-demand knowledge guides
-    templates/                       # 9 channel type templates
-    execution/                       # 6 Python scripts
+    references/                      # Tier 3: atomic on-demand slices
+      algorithm/ seo/ scripting/ thumbnail/ analytics/
+      monetization/ shorts/ strategy/ integrations/
+      data/benchmarks.yaml           # all sourced benchmarks, greppable by key
+    templates/
+      channel_profiles.yaml          # 9 channel archetypes as data
+      CHANNEL_TEMPLATE_SKELETON.md   # shared output shape
+    execution/                       # Python scripts
       fetch_channel_data.py         # YouTube Data API v3 channel stats
       fetch_transcript.py           # Video transcript extraction
       fetch_video_analytics.py      # Analytics data retrieval
       search_competitor_videos.py   # Competitor video search
+      verify_skill.py               # Phase 6 verification suite
       utils/                        # Shared Python utilities
 ```
+
+Three-tier lazy loading: `SKILL.md` routes (≤1,200 tok), sub-skills instruct
+(800–1,800 tok each), references load as ranges. Sub-skills name the exact
+`##` heading inside each slice — read the range, never the whole file. Run
+`uv run --no-project --with pyyaml python execution/verify_skill.py` after any
+structural change; it fails on budget breaches, broken paths, unmatched
+headings, and stale concurrency language.
 
 ## Commands
 

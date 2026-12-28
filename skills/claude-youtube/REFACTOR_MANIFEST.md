@@ -278,3 +278,51 @@ inside each slice. Instructing a *range read* of that heading (via line-offset `
 `rg -A` on the heading) instead of the whole file would cut per-slice cost from ~400–850 tok
 to ~100–250 tok. That is a change to the 14 sub-skills' load instructions, not further
 splitting of Tier 3 — and it is the real Phase 6 work if the target still matters.
+
+*(Range reads were implemented after this table — see the section below. The table above is
+the whole-file baseline, kept for comparison.)*
+
+---
+
+## Phase 6 — verification suite and dead-file removal
+
+`execution/verify_skill.py` is a repeatable 24-check suite:
+
+```bash
+uv run --no-project --with pyyaml python execution/verify_skill.py
+```
+
+Checks: token budgets (SKILL.md ≤1,200; each sub-skill 800–1,800) · frontmatter parses and
+description ≤1,024 chars · routing covers all 14 sub-skills with no phantom routes · every cited
+path exists · every cited `##` heading matches a real heading in its slice · no sub-skill loads a
+superseded guide or old template outside a do-not-load sentence · no stale `spawn 4` /
+`simultaneously` language and the max-2 rule is present · both YAML data files parse · all
+scripts compile. `--json` emits a machine-readable summary.
+
+**Mutation-tested**, not just run green: each check class was confirmed to fail on a planted
+regression (broken path, unmatched heading, spawn-4 language, budget breach, superseded load,
+malformed YAML). Two check bugs surfaced this way and were fixed — both were line-based
+negation matching that missed do-not-load sentences wrapped across lines, which the
+sentence-level split now handles.
+
+**Dead files deleted (18 files, 31,277 tok).** The 9 original guides and 9 original templates
+are gone after confirming no live caller. Also removed the 9 dangling `file:` keys from
+`channel_profiles.yaml`, which pointed at the deleted templates and were read by nothing.
+`README.md` and `CLAUDE.md` architecture maps updated to match.
+
+Suite passes 24/24 after deletion.
+
+### Final state
+
+| Tier | Files | Tokens | Budget |
+|---|---|---|---|
+| 1 — `SKILL.md` | 1 | 1,144 | ≤1,200 ✓ |
+| 2 — sub-skills | 14 | 24,326 | 800–1,800 each ✓ |
+| 3 — slices | 24 | 13,082 | ≤850 each (2 kept over by decision) |
+| 3 — data | 2 | 13,220 | greppable, not loaded whole |
+| integrations | 3 | 4,548 | conditional |
+
+Loadable content went 73,901 → 56,320 tok (17,581 removed); the 31,277 tok of
+superseded originals are deleted rather than merely unreferenced. The ≤2,500 cold-prefill
+goal is **not met** — measured 4,238–9,452 tok per command after range reads. The blocker is
+structural: every sub-skill body is 1,428–1,799 tok and must be in context to run.
