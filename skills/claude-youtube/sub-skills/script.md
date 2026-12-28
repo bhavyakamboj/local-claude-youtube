@@ -8,11 +8,11 @@ audience type.
 
 | Input | Required | Description |
 |-------|----------|-------------|
-| Topic | Yes | Video subject matter |
-| Target length | Yes | Desired duration in minutes |
-| Channel type | Yes | Educational, entertainment, vlog, review, tutorial, commentary |
-| Audience persona | Yes | Who is watching (age range, knowledge level, why they clicked) |
-| Key points | Yes | Core information/arguments as a bullet list |
+| Topic | Yes | Video subject |
+| Target length | Yes | Desired duration, minutes |
+| Channel type | Yes | Educational, entertainment, vlog, review, tutorial |
+| Audience persona | Yes | Who is watching (age, knowledge level, why they clicked) |
+| Key points | Yes | Core information/arguments, as bullets |
 | Tone | No | Casual, professional, energetic, conversational (default: conversational) |
 | CTA goal | No | Subscribe, product, community, custom (default: subscribe) |
 
@@ -20,15 +20,15 @@ audience type.
 
 | Need | Load |
 |------|------|
-| Hook structure, viewer-loss data, promise delivery | `references/scripting/hooks-benchmarks.md` (475 tok) |
-| Pattern interrupt types + frequency, energy patterns, optimal length by format | `references/scripting/retention-patterns.md` (706 tok) |
-| Retention graph diagnosis, CTA placement, dual-CTA timing, open loops | `references/scripting/graphs-ctas.md` (733 tok) |
-| Channel-archetype hook style and length target | `templates/channel_profiles.yaml` → matching profile's `hook` and `cadence` blocks |
-| Threshold numbers only (AVD, hook %, mid-roll) | Grep `references/data/benchmarks.yaml` for `retention`, `video_length` |
+| Hook structure, viewer loss, promise | `references/scripting/hooks-benchmarks.md` → `## Viewer Loss Data`, `## Hook Structure`, `## Deliver on the Promise Immediately` |
+| Interrupts, energy, length by format | `references/scripting/retention-patterns.md` → `## Pattern Interrupts`, `## Energy Patterns`, `## Optimal Video Length by Format` |
+| Graph diagnosis, CTA timing, open loops | `references/scripting/graphs-ctas.md` → `## Retention Graph Diagnosis`, `## CTA Placement & Conversion` |
+| Archetype hook style, length target | `templates/channel_profiles.yaml` → profile's `hook`, `cadence` blocks |
+| Threshold numbers only | Grep `references/data/benchmarks.yaml` for `retention`, `video_length` |
 
 Do **not** read `references/retention-scripting-guide.md` or `references/algorithm-guide.md`;
-both are superseded. Load `references/algorithm/promotion-cadence.md` only if the user asks
-why retention affects distribution.
+both superseded. Load `references/algorithm/promotion-cadence.md` only if asked why retention
+affects distribution.
 
 **Data retrieval:** default path is `references/integrations/fallbacks.md`. Use
 `execution/fetch_transcript.py` (1-2 quota units) when modelling an existing video's script.

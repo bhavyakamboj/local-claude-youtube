@@ -18,10 +18,10 @@ and structured data, grounded in keyword strategy.
 
 | Need | Load |
 |------|------|
-| Title limits, truncation, clickbait penalty, keyword research | `references/seo/titles-keywords.md` (701 tok) |
-| Description structure, chapters, hashtags, captions | `references/seo/description-chapters.md` (614 tok) |
-| VideoObject schema, cards/end screens | `references/seo/schema-endcreens.md` (286 tok) |
-| Archetype title rules and character targets | `templates/channel_profiles.yaml` → matching profile's `titles` block |
+| Title limits, clickbait penalty, research | `references/seo/titles-keywords.md` → `## Title Optimization`, `## Clickbait Penalty`, `## Keyword Research Tools` |
+| Description, chapters, hashtags | `references/seo/description-chapters.md` → `## Description Structure`, `## Chapters & Timestamps`, `## Hashtags` |
+| Schema, cards/end screens | `references/seo/schema-endcreens.md` → `## VideoObject Schema Markup`, `## Cards & End Screens` |
+| Archetype title rules, char targets | `templates/channel_profiles.yaml` → profile's `titles` block |
 | Numbers only (limits, CTR gains) | Grep `references/data/benchmarks.yaml` for `seo` |
 
 Do **not** read `references/seo-playbook.md` or `references/algorithm-guide.md`; both are

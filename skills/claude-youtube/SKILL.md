@@ -23,30 +23,31 @@ tools:
 
 # Claude YouTube
 
-Router for 14 sub-skills. Load exactly one sub-skill, load only the reference
-slices it names, and never pre-load a whole reference directory.
+Router for 14 sub-skills. Load exactly one sub-skill, range-read only the
+reference slices it names, never pre-load a whole reference directory.
 
 ## Command Router
 
-| Command | Load | Triggers |
+| Command | Load | Also triggers on |
 |---|---|---|
-| `/youtube audit` | `sub-skills/audit.md` | "audit my channel", "channel health", "isn't growing" |
-| `/youtube seo` | `sub-skills/seo.md` | "video SEO", "rank higher", "keyword research" |
-| `/youtube script` | `sub-skills/script.md` | "write a script", "script my video" |
-| `/youtube hook` | `sub-skills/hook.md` | "write a hook", "improve my intro", "first 30 seconds" |
-| `/youtube thumbnail` | `sub-skills/thumbnail.md` | "thumbnail brief", "improve CTR", "design thumbnail" |
-| `/youtube strategy` | `sub-skills/strategy.md` | "channel strategy", "content plan", "positioning" |
-| `/youtube calendar` | `sub-skills/calendar.md` | "content calendar", "upload schedule" |
-| `/youtube shorts` | `sub-skills/shorts.md` | "Shorts", "short video", "vertical video" |
-| `/youtube analyze` | `sub-skills/analyze.md` | "analyze metrics", "why are views dropping" |
-| `/youtube repurpose` | `sub-skills/repurpose.md` | "repurpose video", "turn into Shorts", "extract clips" |
-| `/youtube monetize` | `sub-skills/monetize.md` | "monetize", "revenue", "brand deals" |
-| `/youtube competitor` | `sub-skills/competitor.md` | "competitor analysis", "spy on channel" |
-| `/youtube metadata` | `sub-skills/metadata.md` | "upload metadata", "title and description" |
-| `/youtube ideate` | `sub-skills/ideate.md` | "video ideas", "what should I make next" |
+| `audit` | `sub-skills/audit.md` | channel health, isn't growing |
+| `seo` | `sub-skills/seo.md` | rank higher, keyword research |
+| `script` | `sub-skills/script.md` | script my video |
+| `hook` | `sub-skills/hook.md` | improve my intro, first 30 seconds |
+| `thumbnail` | `sub-skills/thumbnail.md` | improve CTR, design thumbnail |
+| `strategy` | `sub-skills/strategy.md` | content plan, positioning |
+| `calendar` | `sub-skills/calendar.md` | upload schedule |
+| `shorts` | `sub-skills/shorts.md` | short video, vertical video |
+| `analyze` | `sub-skills/analyze.md` | why are views dropping |
+| `repurpose` | `sub-skills/repurpose.md` | turn into Shorts, extract clips |
+| `monetize` | `sub-skills/monetize.md` | revenue, brand deals |
+| `competitor` | `sub-skills/competitor.md` | spy on channel |
+| `metadata` | `sub-skills/metadata.md` | title and description |
+| `ideate` | `sub-skills/ideate.md` | what should I make next |
 
-Unclear match → ask one clarifying question. Request spanning several
-commands → run them sequentially, passing each output as the next input.
+Commands are `/youtube <command>`. Unclear match → ask one clarifying
+question. Request spanning several commands → run them sequentially, passing
+each output as the next input.
 
 ## Before Invoking a Sub-Skill
 
@@ -64,33 +65,39 @@ from `templates/channel_profiles.yaml`. Never open `templates/*-channel.md`.
 Each worker gets only its own slices and returns ≤1,200 tokens. All other
 sub-skills run inline. No Agent tool → run the dimensions sequentially.
 
-## References — Load Slices, Not Guides
+## References — Range-Read, Never Whole Files
 
-Each sub-skill lists the exact slices it needs, often down to a `##` heading.
-Load only those. Numbers live in `references/data/benchmarks.yaml` (grep by
-key, don't read whole). MCP tool details live in `references/integrations/`,
-loaded only when that tool is actually present; the default data path is
+A sub-skill's reference table names slices and, after `→` or "read the",
+the exact `##` headings inside them. **Read only those heading ranges.**
+Do not open a slice whole, and never a whole reference directory.
+
+```bash
+awk '/^## Hook Structure/{f=1} f&&/^## /&&!/Hook Structure/{exit} f' <file>
+```
+
+Repeat per heading; join consecutive headings into one range. Whole-file
+reads are correct only when no heading is named. Cuts slice cost ~64%.
+
+Numbers live in `references/data/benchmarks.yaml` — grep by key, never read
+whole. MCP tool details live in `references/integrations/`, loaded only when
+that tool is present; the default data path is
 `references/integrations/fallbacks.md` (yt-dlp → execution scripts →
 WebSearch → ask the user). Never load a superseded guide named in a
-sub-skill's "do not load" line.
-
-Scripts need credentials: check `YOUTUBE_API_KEY` (and an OAuth token for
-analytics) first; if absent, ask the user to paste their data rather than
-failing silently.
+sub-skill's "do not load" line. Scripts need `YOUTUBE_API_KEY` (plus OAuth
+for analytics); if absent, ask the user to paste data rather than failing.
 
 ## Quality Gates
 
 1. **Specificity** — actionable for THIS channel; no "post consistently"
    without a cadence for their tier.
-2. **Data grounding** — every benchmark cited from a reference slice; never
-   invent numbers. Say "benchmark unavailable" instead.
-3. **Completeness** — every section in the sub-skill's output template
-   present.
+2. **Data grounding** — every benchmark from a reference slice; never invent
+   numbers. Say "benchmark unavailable" instead.
+3. **Completeness** — every section in the sub-skill's output template present.
 
-On failure: name the gate, re-read the relevant slice, regenerate only the
+On failure: name the gate, re-read the relevant range, regenerate only the
 failing sections, re-check. Still failing after 2 attempts → deliver with
 explicit caveats.
 
 Output markdown by default (`metadata` → copy-paste plain text, `calendar` →
-table, `audit` → scored report). End with a "Next Steps" section pointing to
-the logical next sub-skill.
+table, `audit` → scored report). End with "Next Steps" pointing to the
+logical next sub-skill.

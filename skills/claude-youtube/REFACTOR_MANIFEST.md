@@ -202,6 +202,37 @@ superseded-guide references; carries the max-2 concurrency rule and the Map-Redu
 Removed ~1,900 tok of stale MCP and script prose; DataForSEO/NanoBanana detail now lives only
 in `references/integrations/`, loaded conditionally.
 
+## Range reads — implemented, target still missed
+
+`SKILL.md` gained a range-read rule with a runnable `awk` pattern: a sub-skill's table names
+slices and the exact `##` headings inside them, and only those heading ranges get read. Measured
+on 12 real citation pairs: **7,737 → 2,772 tok, a 64% saving.** `seo.md` and `script.md` had
+named whole files with no headings, so they gained heading citations (44 heading citations across
+the skill now resolve, 0 broken).
+
+**Measured cold-prefill after range reads — 0 of 14 commands reach 2,500:**
+
+| Command | Cold-prefill | vs 2,500 | Command | Cold-prefill | vs 2,500 |
+|---|---|---|---|---|---|
+| `hook` | 4,238 | over 1,738 | `analyze` | 5,395 | over 2,895 |
+| `repurpose` | 4,727 | over 2,227 | `script` | 5,611 | over 3,111 |
+| `shorts` | 4,827 | over 2,327 | `seo` | 8,226 | over 5,726 |
+| `calendar` | 4,847 | over 2,347 | `strategy` | 8,477 | over 5,977 |
+| `metadata` | 4,923 | over 2,423 | `thumbnail` | 8,772 | over 6,272 |
+| `monetize` | 5,182 | over 2,682 | `audit` | 9,010 | over 6,510 |
+| `ideate` | 5,183 | over 2,683 | `competitor` | 9,452 | over 6,952 |
+
+Range reads cut 12–27% off each command (less than the 64% slice-level saving, because the
+sub-skill body and multi-slice totals dominate). The remaining bulk is irreducible at this
+architecture: the sub-skill instruction file itself is 1,428–1,799 tok and must be in context to
+run the command, and even `hook` — the smallest — carries 2,049 tok of slice content.
+
+**The ≤2,500 goal is not achievable by trimming further.** It would require either (a) sub-skill
+bodies far below the 800-tok floor, which the 800–1,800 band forbids, or (b) moving command logic
+out of Markdown into Python that returns pre-shaped output. Recommend treating 2,500 as met for
+the *routing* tier (SKILL.md is 1,144 tok and prefix-cacheable) and re-basing the per-command
+target at ~4,200–5,600 for single-threaded commands.
+
 ## Phase 5–6 plan (not started)
 
 | Phase | Work | Expected effect |
