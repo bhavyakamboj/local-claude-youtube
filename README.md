@@ -44,25 +44,20 @@ skills/claude-youtube/
     audit.md, seo.md, script.md, hook.md, thumbnail.md,
     strategy.md, calendar.md, shorts.md, analyze.md,
     repurpose.md, monetize.md, competitor.md, metadata.md, ideate.md
-  references/                       # 9 data-grounded reference guides
-    algorithm-guide.md              # 3-system architecture, testing cascade, CTR/AVD benchmarks
-    seo-playbook.md                 # Title/description/tags/chapters rules, VideoObject schema
-    retention-scripting-guide.md    # Hook frameworks, pattern interrupts, CTA placement
-    thumbnail-ctr-guide.md          # CTR by niche, face psychology, A/B testing, title formulas
-    shorts-playbook.md              # Shorts algorithm, format specs, monetization
-    analytics-guide.md              # Metrics hierarchy, funnel ratios, RPM/CPM by niche
-    monetization-guide.md           # YPP tiers, 7 revenue streams, brand deal rates
-    repurposing-guide.md            # Hub/Hero/Help model, cross-platform workflows
-    dataforseo-integration.md       # DataForSEO MCP tool reference for live data
-  templates/                        # 9 channel-type templates
-    education-channel.md, entertainment-channel.md, tutorial-channel.md,
-    vlog-channel.md, review-channel.md, commentary-channel.md,
-    niche-authority-channel.md, personal-brand-channel.md, shorts-first-channel.md
-  execution/                        # 6 Python scripts for YouTube API integration
+  references/                       # Tier 3: 27 atomic on-demand slices
+    algorithm/  seo/  scripting/  thumbnail/  analytics/
+    monetization/  shorts/  strategy/
+    integrations/                   # conditional MCP detail + default fallback path
+    data/benchmarks.yaml            # every sourced benchmark, greppable by key
+  templates/
+    channel_profiles.yaml           # 9 channel archetypes as data
+    CHANNEL_TEMPLATE_SKELETON.md    # shared 10-section output shape
+  execution/                        # Python scripts
     fetch_channel_data.py           # Channel stats + recent videos (~16 quota units)
     fetch_video_analytics.py        # Private analytics via OAuth
     search_competitor_videos.py     # Competitor video search (100 units/search)
     fetch_transcript.py             # Transcript extraction via yt-dlp
+    verify_skill.py                 # Structure/budget/citation verification suite
     utils/quota_tracker.py          # 10K unit/day quota management
     utils/youtube_auth.py           # API key + OAuth 2.0 handler
 ```

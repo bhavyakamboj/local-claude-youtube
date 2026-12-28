@@ -1,37 +1,23 @@
-# DataForSEO Integration Reference
+# DataForSEO MCP Integration Reference
 
-Live YouTube data via the DataForSEO MCP server. When available, youtube skills use
-these tools for real keyword metrics, YouTube SERP analysis, video intelligence,
-trend data, and competitive research. Falls back to WebSearch + execution scripts
-when DataForSEO is unavailable.
+Live YouTube data via the DataForSEO MCP server. When available, youtube skills use these
+tools for real keyword metrics, YouTube SERP analysis, video intelligence, trend data, and
+competitive research. Falls back to WebSearch + execution scripts when unavailable.
 
-## Table of Contents
-
-- [Detection & Fallback](#detection--fallback)
-- [Default Parameters](#default-parameters)
-- [API Credit Efficiency](#api-credit-efficiency)
-- [YouTube-Specific Tools](#youtube-specific-tools)
-- [Keyword Research Tools](#keyword-research-tools)
-- [Trends & Seasonality](#trends--seasonality)
-- [Competitor & Domain Analysis](#competitor--domain-analysis)
-- [AI Visibility (GEO)](#ai-visibility-geo)
-- [Sub-Skill → DataForSEO Module Mapping](#sub-skill--dataforseo-module-mapping)
-- [Estimated Cost Per Workflow](#estimated-cost-per-workflow)
-- [YouTube SERP Research Workflow](#youtube-serp-research-workflow)
-- [Key Constraints & Gotchas](#key-constraints--gotchas)
-
----
+**Load this file only when a DataForSEO tool call has already succeeded.** If no DataForSEO
+tool is present in the session, skip it and use the fallback path in
+`references/integrations/fallbacks.md`.
 
 ## Detection & Fallback
 
 Before using DataForSEO tools, check availability by calling any tool (e.g.,
-`serp_youtube_organic_live_advanced`). If the call fails or the tool is not
-found, fall back to WebSearch and execution scripts for that step.
+`serp_youtube_organic_live_advanced`). If the call fails or the tool is not found, fall
+back to WebSearch and execution scripts for that step.
 
 **Pattern:**
 1. Attempt DataForSEO tool call
-2. If successful → use live data
-3. If unavailable → fall back to WebSearch + execution scripts
+2. If successful -> use live data
+3. If unavailable -> fall back to WebSearch + execution scripts
 4. Never block a workflow because DataForSEO is unavailable
 
 ## Default Parameters
@@ -133,8 +119,8 @@ Commercial/transactional keywords convert better for monetisation but have lower
 | `content_analysis_search` | Find content by topic with quality scores | `keyword` or `url` | ~0.002 |
 
 **YouTube context:** Use these to analyze competitor channel websites and blog presence.
-Cross-reference with `serp_youtube_organic_live_advanced` to build a complete picture
-of competitor keyword coverage across both Google and YouTube.
+Cross-reference with `serp_youtube_organic_live_advanced` to build a complete picture of
+competitor keyword coverage across both Google and YouTube.
 
 ## AI Visibility (GEO)
 
@@ -144,12 +130,12 @@ of competitor keyword coverage across both Google and YouTube.
 | `ai_opt_llm_ment_search` | LLM mentions of a keyword/brand | `keyword`, `location_code`, `language_code` | ~0.01 |
 | `ai_opt_llm_ment_top_domains` | Top domains cited by LLMs | `keyword`, `location_code`, `language_code` | ~0.01 |
 
-**YouTube context:** YouTube videos appear in AI citations. Use these to check
-if a creator's videos are being cited by AI platforms and identify gaps.
+**YouTube context:** YouTube videos appear in AI citations. Use these to check if a
+creator's videos are being cited by AI platforms and identify gaps.
 
 ---
 
-## Sub-Skill → DataForSEO Module Mapping
+## Sub-Skill -> DataForSEO Module Mapping
 
 | Sub-Skill | DataForSEO Modules | What It Gets |
 |-----------|-------------------|--------------|
@@ -171,10 +157,10 @@ if a creator's videos are being cited by AI platforms and identify gaps.
 |----------|------------------|-----------|
 | `/youtube ideate <niche>` | 5-8 (trends + volume + ideas + YouTube SERP) | ~$0.01 |
 | `/youtube seo <video>` | 3-5 (volume + difficulty + intent + YouTube SERP) | ~$0.008 |
-| `/youtube competitor <channels>` | 6-10 (YouTube SERP × keywords + domain analysis) | ~$0.02 |
+| `/youtube competitor <channels>` | 6-10 (YouTube SERP x keywords + domain analysis) | ~$0.02 |
 | `/youtube strategy <niche>` | 8-12 (trends + volume + YouTube SERP + competition) | ~$0.03 |
 | `/youtube calendar` | 3-5 (trends + volume for scheduling) | ~$0.008 |
-| `/youtube audit <channel>` | 8-15 (YouTube SERP + volume + video info × videos) | ~$0.04 |
+| `/youtube audit <channel>` | 8-15 (YouTube SERP + volume + video info x videos) | ~$0.04 |
 | `/youtube analyze <video>` | 2-4 (video info + YouTube SERP + keyword overview) | ~$0.008 |
 | `/youtube metadata <video>` | 2-3 (volume + difficulty for tags) | ~$0.004 |
 
@@ -186,11 +172,11 @@ Standard research pattern for any YouTube sub-skill:
 1. Identify target keywords (from user input or ideation)
 2. Run `serp_youtube_organic_live_advanced` for each keyword
 3. Extract from results:
-   - Top video view counts → benchmark for niche
-   - Channel distribution → concentration vs fragmentation
-   - Shorts vs long-form ratio → format opportunity
-   - Publication dates → content freshness in niche
-   - Title patterns → what's working
+   - Top video view counts -> benchmark for niche
+   - Channel distribution -> concentration vs fragmentation
+   - Shorts vs long-form ratio -> format opportunity
+   - Publication dates -> content freshness in niche
+   - Title patterns -> what's working
 4. Cross-reference with `kw_data_google_ads_search_volume`
    - High Google volume + low YouTube competition = opportunity
 5. Validate with `kw_data_google_trends_explore`
@@ -201,7 +187,7 @@ Standard research pattern for any YouTube sub-skill:
 
 ## Key Constraints & Gotchas
 
-- **Google volume ≠ YouTube volume** -- DataForSEO provides Google Ads search volume, not YouTube-specific volume. Google volume is a strong proxy but not identical; some keywords are disproportionately searched on YouTube (gaming, tutorials) vs Google
+- **Google volume != YouTube volume** -- DataForSEO provides Google Ads search volume, not YouTube-specific volume. Google volume is a strong proxy but not identical; some keywords are disproportionately searched on YouTube (gaming, tutorials) vs Google
 - **Batch keywords to save credits** -- volume, difficulty, and intent tools all accept arrays. Sending 20 keywords in one call costs the same as sending 1. Never loop single-keyword calls
 - **Never re-fetch in the same session** -- if you already retrieved keyword data or YouTube SERP results for a keyword earlier in the conversation, reuse that data instead of making another API call
 - **YouTube SERP results may lag** -- DataForSEO caches YouTube SERP data; results may be hours or days old. For trending topic analysis, supplement with `kw_data_google_trends_explore` for real-time signals

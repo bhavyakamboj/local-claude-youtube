@@ -1,0 +1,258 @@
+# Channel type profiles for the claude-youtube skill.
+#
+# Deduplicated form of the 9 templates/*.md files. Read
+# templates/CHANNEL_TEMPLATE_SKELETON.md for the shared 10-section output
+# shape, then read only the profile you need. `deltas` lists the 3 bullet
+# points that make this archetype different; every other section follows the
+# skeleton. Pull numbers from references/data/benchmarks.yaml.
+#
+# `file` names the original full-length template, still on disk, for when the
+# user wants the complete archetype brief rather than a deltas-driven one.
+
+meta:
+  universal_rules:
+    - "Cadence floor 12+/month for growth archetypes = 8x faster view growth, 3x sub growth (vidIQ, 5.08M channels)"
+    - "Long-form + Shorts together accelerate growth 40-60%"
+    - "8+ min unlocks mid-roll ads = ~50% revenue increase; do not pad to reach it"
+    - "Every number must trace to references/data/benchmarks.yaml or a named reference file"
+
+profiles:
+
+  education:
+    one_liner: "How-to guides, explainers, mini-courses -- the highest-retention format on YouTube"
+    dna: >
+      Wins on utility density. Viewers watch longer (42.1% retention vs ~30% platform
+      average) and return via Search + Suggested. Google treats it as dual-surface: web
+      results (Key Moments) plus YouTube search, so every upload compounds. Algorithmic
+      signature: high watch time per impression, strong returning-viewer ratio, playlist
+      completion. CPM $5-12, RPM $8-15.
+    traffic_mix: "Search + Suggested dominant"
+    deltas:
+      - "Retention benchmark 42.1% is the format's identity -- aim above it, and never lecture: open with a concrete problem, use 'you' not 'we', show the outcome first"
+      - "Chapters are non-optional: 00:00 timestamps in the description enable Google Key Moments, double the search surface, and let viewers skip to relevance"
+      - "Clarity beats cinematography -- a clean screen recording with good audio outperforms a cinematic shoot with weak content; hit 8+/month before upgrading gear"
+    mix: {help: "60%", hub: "30%", hero: "10%", evergreen_ratio: "80%+"}
+    cadence: {solo: "2/week (8-10/month), batch-film 4 in one session", team: "3/week (12+/month)", shorts: "2-3/week (key concept clips)", length: "8-15 min"}
+    titles:
+      count: 10
+      rules: ["Front-load the keyword", "Under 55 characters when possible"]
+      examples: ["How to [Skill] in [Timeframe] (Even If You're a [Beginner Descriptor])", "[Topic] Explained in [Number] Minutes", "The [Number] Biggest Mistakes in [Skill] (and How to Fix Them)"]
+    thumbnails: {text: "1-3 bold words (the 'what'), high contrast", layout: "Before/After or step-number visual", face: "Optional -- curious/excited with a prop", colors: "High-saturation (yellow, teal) + white/black text", avoid: "Cluttered diagrams -- sell simplicity, keep complexity for the video", ctr_target: "4.5% niche avg, 6%+ optimized"}
+    hook: {primary: "Problem-Agitation -- 'You've been doing [X] wrong, and it's costing you [Y]'", secondary: "Curiosity-Gap for Hub/Hero where the viewer didn't search directly", window: "First 30 seconds must restate the title promise and preview the payoff"}
+    monetisation: ["AdSense ($8-15 RPM + mid-rolls)", "External funnels (courses, ebooks, templates, Notion packs -- highest margin)", "Brand deals (high-trust audience, premium CPMs)", "Memberships (bonus lessons, early access, Q&A)", "Shopping affiliate (tools, books, software)", "Super Chat/Thanks (live Q&A)", "Shorts ad share (awareness, not revenue)"]
+    trajectory: "500 subs M2-4 -> 1K M4-7 (playlists 5-10 each) -> 10K M8-14 (series + Shorts funnel) -> 50K M14-24 (adjacent educators, course launch) -> 100K M20-36 (compounding evergreen library, +40% watch time from playlists)"
+    failures: ["Lecture mode -- talking AT the viewer", "Ignoring chapters and Key Moments markup", "Over-investing in production, under-investing in volume"]
+
+  entertainment:
+    one_liner: "Comedy, challenges, reactions, skits -- Browse Features dominant, maximum pattern-interrupt density"
+    dna: >
+      Lives and dies by CTR and early retention. Surfaces through Browse Features
+      (Home/Suggested), not Search, so every video competes in a visual auction against
+      every other genre on the viewer's home page. Signature: high CTR (target 6%+, niche
+      avg 6.0%), above-average first-30-second retention, strong new-viewer conversion.
+      RPM is low ($2-5), so volume and scale are the monetisation strategy. Highest
+      virality potential of any format.
+    traffic_mix: "Browse Features dominant"
+    deltas:
+      - "Pattern-interrupt density is the retention tool: a visual or tonal shift every 30-60 seconds, because Browse viewers arrive with no search intent"
+      - "CTR collapse from repetitive thumbnails is the main failure -- never reuse the same visual template more than 3 videos in a row; the Home feed punishes pattern fatigue"
+      - "RPM is structurally low ($2-5) -- plan for it, diversify into brand deals and merch early, and treat AdSense as baseline; at 100K+ subs brand deals should be 50%+ of income"
+    mix: {hero: "40%", hub: "30%", help: "10%", trending: "20% (react within 48 hrs)", evergreen_ratio: "~30%"}
+    cadence: {solo: "3/week (12+/month) -- critical for entertainment", team: "4-5/week (16-20/month)", shorts: "4-6/week from long-form clips (highest viral ceiling)", length: "8-12 min"}
+    titles:
+      count: 10
+      rules: ["Provoke curiosity or disbelief", "All-caps on ONE word max", "Under 50 characters ideal"]
+      examples: ["I [Extreme Action] for [Timeframe] and [Unexpected Result]", "We Tried [Trending Thing] and It [Shocking Outcome]", "[Impossible-Sounding Challenge] (It Actually Worked)"]
+    thumbnails: {face: "Exaggerated emotion, full-face close crop -- non-negotiable", text: "0-2 words max; the face IS the message", colors: "Saturated, contrasting; red/yellow urgency, no muted tones", composition: "Before/After split, or face + extreme situation juxtaposition", motion: "Suggest something is about to happen -- outperforms static poses", ctr_target: "6.0% niche avg, 8%+ on Hero content"}
+    hook: {primary: "Shock/Contradiction -- open on the most extreme or visually arresting moment; cold-open the climax then rewind", secondary: "Story-Open for series/Hub content (parasocial investment)", window: "Stay-or-leave decision lands in 3-5 seconds"}
+    monetisation: ["Brand deals (scale compensates for low RPM; reach = awareness budgets)", "AdSense (low RPM, high volume; mid-rolls essential)", "Shorts ad share (massive views add up at scale)", "External funnels (merch, identity purchases)", "Super Chat/Thanks (live streams)", "Memberships (bloopers, early access)", "Shopping affiliate (lowest priority -- low purchase intent)"]
+    trajectory: "500 subs M1-3 (high-volume Shorts + 2 long-form/week) -> 1K M3-5 (one viral hit can shortcut this) -> 10K M5-10 (recurring series trains return viewers) -> 100K M10-18 (collab network + consistent Hero) -> 500K M18-36 (format evolution, multi-platform clips). Widest variance of any format."
+    failures: ["CTR collapse from repetitive thumbnails", "Chasing trends without a channel identity", "Revenue disappointment from low RPM leading to burnout"]
+
+  tutorial:
+    one_liner: "Step-by-step walkthroughs, demos, software guides -- Search-dominant, Google dual-surface powerhouse"
+    dna: >
+      A Search machine. Ranks on YouTube search AND Google web results, making every
+      video a permanent traffic asset. Signature: high search impression share, strong
+      satisfaction signals (likes, saves, low bounce), playlist-driven session time.
+      Growth is slow-and-steady compounding. Retention approaches education levels
+      (42.1% for how-tos). RPM: Tech $15-25, general skills $8-15. Each video solves a
+      single, specific problem.
+    traffic_mix: "Search dominant, dual-surface with Google"
+    deltas:
+      - "Show the end result in the first 15 seconds -- tutorial viewers need proof you can deliver before committing 10+ minutes, then rewind to step one"
+      - "Before/After split is the highest-converting thumbnail layout (messy -> clean, error -> fixed); a small corner face lifts CTR 10-15%"
+      - "Pick ONE tool or platform for the first 30 videos and own it -- the algorithm rewards topical depth, and expansion only works after authority"
+    mix: {help: "70%", hub: "20%", hero: "10%", evergreen_ratio: "80%+ (useful 1-3 years post-upload; add year tags annually)"}
+    cadence: {solo: "2/week (8-10/month), batch similar tutorials in one session", team: "3/week (12+/month)", shorts: "2-3/week (quick tips, 'Did you know?' clips)", length: "7-15 min; longer only if the tutorial demands it"}
+    titles:
+      count: 10
+      rules: ["Front-load the tool/platform name", "Include the year for software tutorials", "Under 60 characters"]
+      examples: ["How to [Specific Action] in [Tool/Platform] -- Step by Step", "[Specific Problem] FIXED -- [Tool/Method] Tutorial", "[Number] [Tool] Tricks You Probably Don't Know ([Year])"]
+    thumbnails: {layout: "Before/After split -- highest-converting format", screen: "Clean cropped UI with arrows or circles on the key element", text: "2-3 words max + tool logo + result word (FIXED, EASY, version)", face: "Small corner face showing relief/satisfaction -- optional, lifts CTR 10-15%", colors: "Tool's brand colors as accent, dark/neutral background", ctr_target: "5-7% (Search clicks convert on relevance, not shock)"}
+    hook: {primary: "Problem-Agitation -- validate the problem in 5 seconds, promise the solution, deliver immediately", secondary: "Curiosity-Gap for Hub/Hero ('a feature 90% of users don't know about')", window: "End result visible in first 15 seconds, then rewind to step one"}
+    monetisation: ["AdSense (mid-rolls on 8+ min compound with evergreen traffic -- primary income)", "Shopping affiliate (tools/gear used in tutorials -- highest conversion of any format)", "External funnels (premium courses, templates, project files)", "Brand deals (tool companies sponsoring their own product -- natural fit)", "Memberships (source files, bonus tutorials, Q&A support)", "Super Chat/Thanks (live tutorial sessions)", "Shorts ad share (supplemental)"]
+    trajectory: "500 subs M2-5 (30+ targeted Help videos) -> 1K M4-8 (playlists 5-10 each, 40% watch-time boost) -> 10K M8-16 (become the default channel for one tool/niche) -> 50K M16-28 (adjacent tools, Google dual-surface compounds) -> 100K M24-42 (70%+ of views from videos older than 6 months). Backloaded: months 1-6 feel slow."
+    failures: ["Too broad -- covering too many unrelated tools/topics", "Missing chapters and timestamps", "Over-explaining basics in every video (link to a Beginner Setup video instead)"]
+
+  vlog:
+    one_liner: "Day-in-life, personal updates, journey documentation -- community-first, loyalty over reach"
+    dna: >
+      A relationship engine. The algorithm rewards it through Subscriptions feed and
+      Suggested (from your own videos), not Search or Browse. Core metric: returning-viewer
+      percentage -- vlogs succeed when 40%+ of views come from subscribers, making audience
+      loyalty the growth flywheel instead of virality. Moderate RPM ($4-10) but premium
+      monetisation through parasocial trust: memberships, merch, and brand deals convert at
+      higher rates. Series format and consistency matter more than any single video.
+    traffic_mix: "Subscriptions + own-video Suggested"
+    deltas:
+      - "Returning-viewer percentage is the metric that matters -- 40%+ of views from subscribers; virality is not the growth lever here"
+      - "Every vlog needs a narrative arc: a question, conflict, or goal before filming. Viewers stay for resolution, not footage"
+      - "Subscriber churn is lowest of any format, but the parasocial contract breaks on missed uploads -- communicate gaps via community posts and batch-film a buffer"
+    mix: {hub: "60%", help: "15%", hero: "15%", trending: "10%", evergreen_ratio: "~40% (series arcs extend shelf life)"}
+    cadence: {solo: "1-2/week (6-8/month) -- consistency matters more than volume", team: "3/week (12+/month)", shorts: "3-5/week (moments, reactions, behind-the-scenes)", length: "8-12 min; under 8 min is fine for quick updates but costs mid-rolls"}
+    titles:
+      count: 10
+      rules: ["Personal and conversational -- use 'I' and 'My' naturally", "No clickbait that the content doesn't match; vlog audiences punish broken trust"]
+      examples: ["A Day in My Life as a [Identity/Job] in [Location]", "Moving to [Place] -- The Honest Truth After [Time]", "What I Spend in a [Week/Month] as a [Identity] in [City]"]
+    thumbnails: {face: "Genuine emotion, not exaggerated -- matching the story tone", context: "Show the setting/situation (new apartment, travel, workspace)", text: "1-2 words of context or none; face + setting tells the story", style: "Consistent color grade becomes the visual brand; warm tones build familiarity", composition: "Candid > posed; mid-action beats static portraits", ctr_target: "5-7% from subscribers (lower Browse CTR is normal)"}
+    hook: {primary: "Story-Open -- open in media res, mid-action or mid-emotion; the hook is authenticity, not a gimmick", secondary: "Social Proof -- '10,000 of you asked me about this'", window: "First 15 seconds establish the emotional stakes -- what is today's story ABOUT?"}
+    monetisation: ["Brand deals (highest value -- vlog integration feels native, sponsors pay for trust transfer)", "External funnels (merch, presets, planners -- audience buys YOU)", "Memberships (behind-the-scenes, unedited footage, polls on life decisions)", "AdSense (moderate $4-10 RPM, steady baseline)", "Super Chat/Thanks (vlogs translate well to live streams)", "Shopping affiliate (gear featured naturally)", "Shorts ad share (supplemental; builds familiarity)"]
+    trajectory: "500 subs M2-5 (weekly uploads + daily Shorts) -> 1K M4-8 (define the series format, build returning viewers) -> 10K M8-18 (community engagement) -> 50K M18-30 (collab with similar-sized vloggers) -> 100K M24-42 (multi-platform funnel). Slower than entertainment but more durable."
+    failures: ["No narrative structure -- 'just filming my day'", "Inconsistent upload schedule breaking subscriber trust", "Refusing to evolve the format as your life changes"]
+
+  review:
+    one_liner: "Product reviews, comparisons, unboxings -- Search-dominant, shopping affiliate powerhouse"
+    dna: >
+      A purchase-decision engine. Viewers arrive with buying intent, making this the
+      highest commercial-value content on YouTube. Surfaces through Search (70%+ of
+      traffic) and Google Shopping/web results -- dual-surface. Signature: high search
+      impression share, strong click-to-watch-completion (viewers watch until they get
+      their answer), Shopping shelf eligibility. Tech CTR averages 7.5%; RPM among the
+      highest on the platform (Tech $15-25, Finance $20-40+). Every video is a long-tail
+      affiliate asset.
+    traffic_mix: "Search 70%+ plus Google Shopping/web"
+    deltas:
+      - "State the verdict direction in the first 30 seconds -- review viewers scrub to the end if you bury the conclusion; front-load the take, then spend the video justifying it"
+      - "Trust is the moat: include 2-3 genuine criticisms in every review, and an honest 'don't buy this' take is often the most valuable video on the channel"
+      - "Timing is the growth lever -- publish new-product reviews within 1-2 weeks of launch while search volume peaks, then plan calendar around known release dates"
+    mix: {help: "55% (single-product, 'Is [X] worth it?')", hub: "30% ('X vs Y', 'Best [Category] of [Year]')", hero: "15% (launch-day, 'I tested every [product]')", evergreen_ratio: "70%+; update year tags annually"}
+    cadence: {solo: "2/week (8-10/month), align with release cycles, batch B-roll", team: "3/week (12+/month), cover more products", shorts: "2-4/week (quick verdicts, 'one thing I hate about [product]')", length: "8-15 min; 15-20 min when covering 3+ products"}
+    titles:
+      count: 10
+      rules: ["Include product name, year, and price point when relevant", "'vs' and 'best' are high-search-volume keywords", "Under 60 characters"]
+      examples: ["[Product A] vs [Product B] -- Which Should You Buy in [Year]?", "Is the [Product] Worth $[Price]? (Honest Review)", "[Budget Product] vs [Premium Product] -- Is [Expensive One] Worth [X]x More?"]
+    thumbnails: {layout: "Product + face reaction is the proven formula -- product one side, your face the other", face: "Genuine reaction (thoughtful, skeptical, impressed) matching the verdict", product: "Clean product shot, simplified backdrop", text: "Rating ('9/10'), verdict word ('WORTH IT', 'SKIP'), or price ('$299')", comparison: "Both products side-by-side with VS centered, checkmark on winner", colors: "Clean and professional; white/dark with the product's accent color", ctr_target: "7.5% (Tech avg), 9%+ on comparisons and launch-day content"}
+    hook: {primary: "Problem-Agitation -- 'Before you spend $[X] on this, there are [N] things nobody's telling you'; validate the hesitation, promise an honest answer", secondary: "Social Proof -- '[X] million people bought this last quarter; I've used it for [time]'", window: "Verdict direction stated in the first 30 seconds"}
+    monetisation: ["Shopping affiliate (Amazon, brand programs -- highest ROI for reviews)", "AdSense (premium $15-25 Tech RPM, mid-rolls, evergreen search traffic)", "Brand deals (launch-day coverage and dedicated reviews)", "External funnels (buying guides, deal newsletters, comparison spreadsheets)", "Memberships (early access, deal alerts, 'what I actually use' lists)", "Super Chat/Thanks (pre-purchase-season AMA streams)", "Shorts ad share (drives traffic to full reviews)"]
+    trajectory: "500 subs M2-5 (25+ single-product reviews in one niche) -> 1K M4-8 ('best of' roundups + comparison playlists) -> 10K M8-16 (launch-day reviews; affiliate funds products) -> 50K M16-28 (brands send free product; reinvest in production) -> 100K M24-40 (authority -- viewers search '[Product] + [Channel Name]'). Reinvestment flywheel."
+    failures: ["Only positive reviews -- audience loses trust", "Reviewing products nobody is searching for (check demand first)", "Missing the purchase window -- uploading months after launch"]
+
+  commentary:
+    one_liner: "News commentary, opinion pieces, cultural essays, reaction/analysis -- Browse Features dominant"
+    dna: >
+      A personality-driven opinion machine. The algorithm rewards high CTR
+      (pattern-interrupt thumbnails + polarising titles), strong early retention
+      (hot-take hooks), and session-starting Browse traffic. Rides trending topics for
+      impression volume while a unique angle supplies the differentiator. RPM $2-8
+      depending on lean (cultural $2-5, news/politics $5-8). Short shelf life: 70% of
+      lifetime views land in the first 7 days. Success hinges on speed-to-publish and
+      strength of opinion.
+    traffic_mix: "Browse Features ~45% + Suggested ~30%"
+    deltas:
+      - "Speed-to-publish is the metric that decides the video: 70% of lifetime views land in the first 7 days, and timely takes should ship within 24h of the event"
+      - "Front-load the opinion or tension word within the first 40 characters; strong commentary channels hit 8-12% CTR by combining curiosity with controversy"
+      - "Keep 20-25% evergreen Help content and a signature series that runs regardless of the news -- otherwise views spike and crash with no compounding"
+    mix: {hero: "25-30% (trending/timely)", hub: "45-50% (weekly roundups, rankings, compilations)", help: "20-25% (evergreen explainers, 'why X happened')", trending_ratio: "25-30% -- high enough to catch spikes, low enough to avoid news-cycle dependence"}
+    cadence: {solo: "2-3 long-form + 3-4 Shorts/week (12+/month); batch-record evergreen, fill gaps with timely takes", team: "3-4 long-form + 5-7 Shorts/week; one person on trending radar, one on editing; publish within 24h", shorts: "Repurposed best clips from long-form commentary", length: "8-15 min (mid-roll at 8 min)"}
+    titles:
+      count: 10
+      rules: ["Front-load the opinion/tension word within the first 40 characters"]
+      examples: ["I Need To Talk About [TRENDING TOPIC]", "Why Everyone Is Wrong About [TOPIC]", "I Was Wrong About [PREVIOUS TAKE] -- Here's What Changed"]
+    thumbnails: {face: "Exaggerated expression (shock, disgust, disbelief), close-cropped, 40-60% of frame", text: "Bold 3-4 words in contrasting colour (red/yellow on dark)", subject: "Reference image of the topic in remaining space (screenshot, logo, person discussed)", colors: "High contrast + saturation -- Browse thumbnails are small", avoid: "Cluttered backgrounds, more than 2 faces, small text, neutral expressions", testing: "A/B expression intensity -- 'concerned' often outperforms 'screaming'", ctr_target: "6.0% niche avg, 8-12% for strong channels"}
+    hook: {primary: "Shock/Contradiction -- a bold counter-consensus statement that forces the viewer to stay and hear the reasoning", secondary: "Curiosity-Gap -- tease the conclusion ('it's the beginning of something much bigger')", window: "Hook in 0-5 seconds, context-set 5-15 seconds, then promise the payoff structure", benchmark: "Aim 55-65% retention at 30 seconds"}
+    monetisation: ["AdSense ($2-8 RPM; 8-min+ mid-rolls; volume strategy)", "Brand deals ($1K-1.5K/video at 5K-15K views; audience trusts the opinion)", "Memberships (early access, behind-the-scenes, extended cuts at $4.99 sweet spot)", "External funnels (newsletter, podcast, Patreon -- insurance against algorithm shifts)", "Super Chat/Thanks (breaking-event livestreams; spiky but real)", "Shorts ad share (repurposed clips, drives discovery)", "Shopping affiliate (lowest priority -- few natural tie-ins)"]
+    trajectory: "500 subs M1-3 (20-30 videos, find your angle) -> 1K M3-5 (memberships/Super Chat on, habit locked in) -> 5K M5-10 (AdSense, 1-2 videos/month at 5K+ views, recognisable style) -> 25K M10-18 (brand deal inquiries, first 50K+ viral hit) -> 100K M18-30 (consistent Browse traffic, $2K-5K/month, audience expects your take on every major event)"
+    failures: ["Trending-only trap -- no evergreen, no compounding", "Personality fade -- copying other commentators instead of building a distinct voice", "Burnout from speed pressure (batch evergreen in slow news weeks, keep a 3-video buffer)"]
+
+  niche_authority:
+    one_liner: "Deep-dive single-topic expertise -- finance, business, tech, health, law, real estate, B2B"
+    dna: >
+      A keyword-compounding search engine disguised as a YouTube channel. The algorithm
+      rewards high AVD on evergreen content, topical clustering (related videos
+      suggesting each other), and consistent upload inside a tight semantic field.
+      Commands the highest CPMs on YouTube because advertisers bid for purchase-intent
+      audiences. 70-80% evergreen, generating views for 12-36 months after upload. Growth
+      is slow but compounds exponentially once topical authority is established. Revenue
+      per subscriber runs 5-10x higher than entertainment channels.
+    traffic_mix: "Search ~40% + Suggested ~30%"
+    deltas:
+      - "Start micro-niche and dominate with 30-50 videos before expanding -- map 50 keyword clusters before recording; 'finance' is too broad to classify"
+      - "Script for a smart 14-year-old: define every term, use analogies, and check the retention graph for a cliff at minute 2-3 (the expert's curse)"
+      - "Spend 30% of production time on title + thumbnail -- CTR below 4% on a niche channel means packaging is the bottleneck, not the content"
+    mix: {help: "50-60% (search-optimised how-tos, highest retention format at 42.1%)", hub: "25-30% (weekly market updates, case studies, Q&A, tool reviews)", hero: "10-15% (tentpole deep dives, industry predictions, complete guides)", evergreen_ratio: "70-80%"}
+    cadence: {solo: "2 long-form + 2-3 Shorts/week (10-12/month); each video targets a specific keyword cluster", team: "3-4 long-form + 3-5 Shorts/week; researcher maps keywords, editor posts", shorts: "Repurpose key takeaways and definitions for discovery", length: "10-20 min (educational content retains well longer)"}
+    titles:
+      count: 10
+      rules: ["Include the target keyword in the first 40 characters"]
+      examples: ["[TOPIC] Explained In [TIME] Minutes (Beginner to Advanced)", "[COMMON ADVICE] Is Wrong -- Do This Instead", "Why [NUMBER]% of [PEOPLE] Fail At [TOPIC] (And How To Fix It)"]
+    thumbnails: {design: "Clean and minimal -- 2-3 elements max, white/light background with bold text", element: "Data visualisation (chart, graph, number, comparison arrow) signals depth and credibility", face: "Optional; 'explaining' expression (raised eyebrow, pointing), never shock/screaming", colors: "Brand-consistent 2-3 colours for instant recognition in Suggested", text: "Large keyword or number overlay ('7 Steps', '$100K', '2026 Guide')", avoid: "Clickbait faces, cluttered backgrounds, trendy fonts that date quickly", ctr_target: "6-9% with strong titles (education baseline 4.5%; impressions are highly targeted)"}
+    hook: {primary: "Problem-Agitation -- name the exact pain and intensify it before offering the fix", secondary: "Curiosity-Gap -- tease a counter-intuitive finding from research", window: "Hook in 0-8 seconds, then a credibility stamp (qualification, data source, 'I've spent X years') 10-20 seconds, then road-map", benchmark: "Aim 50-60% average view duration"}
+    monetisation: ["AdSense (highest-RPM format: Finance $20-40+, Tech $15-25, Education $8-15; 10-20 min with mid-rolls compounds)", "External funnels (courses, coaching, consulting, paid communities -- $500 course or $200/hr consulting at 10K subs)", "Brand deals (premium CPMs attract premium sponsors; 2-3x the $1K-1.5K baseline due to audience quality)", "Shopping affiliate (tools, software, financial products; compounds with evergreen)", "Memberships ($9.99-49.99/month tiers for professional audiences)", "Super Chat/Thanks (live niche Q&A)", "Shorts ad share (funnel for high-RPM long-form, not a revenue stream)"]
+    trajectory: "500 subs M1-4 (30-40 videos on the core keyword cluster; high retention, low views) -> 1K M4-7 (topical authority signals -- Suggested alongside established channels) -> 5K M7-14 (premium-RPM AdSense, first $500-1K month, funnel soft-launch) -> 25K M14-24 (premium brand deals, $2K-10K/month course/consulting) -> 100K M24-36 ($10K-30K/month, passive evergreen income, book/speaking)"
+    failures: ["Niche too broad from day one -- YouTube can't classify it, Suggested never activates", "Expert's curse -- jargon and skipped fundamentals crater retention after minute 2", "Neglecting packaging for substance -- weak titles and plain thumbnails stop impressions"]
+
+  personal_brand:
+    one_liner: "Creator-as-brand, multi-format -- talking head, tutorials, vlogs, interviews, behind-the-scenes"
+    dna: >
+      A trust-building engine that monetises off-platform. The algorithm treats it as a
+      hybrid -- partly educational, partly entertainment -- so it pulls from multiple
+      traffic sources without dominating any single one. The creator IS the product;
+      formats unify under one perspective. RPM varies wildly ($5-25) with topic overlap.
+      The key signal is returning viewers ('New and returning viewers' matters more than
+      raw impressions). Revenue skews premium: courses, coaching, consulting, and
+      email-list funnels typically generate 3-10x more than AdSense.
+    traffic_mix: "Browse ~35% + Suggested ~25% + Search ~20% + External ~15% + Shorts ~5%"
+    deltas:
+      - "The email list is the critical asset: a lead magnet CTA on every video (pinned comment + verbal), targeting 10-20% of subscribers; 5K on the list converts 2-5% on a $200 product = $20K-50K per launch"
+      - "One-sentence positioning filter -- 'I help [AUDIENCE] achieve [RESULT] through [METHOD]' -- and every video must pass it; multi-format is fine, multi-topic without a through-line is not"
+      - "Adopt a '70% good enough' rule for talking-head content and invest production value only in Hero videos; a consistent creator with a phone beats a perfectionist posting twice a month"
+    mix: {hub: "40-50% (weekly vlogs, 'day in my life', process breakdowns -- parasocial connection)", help: "25-35% (tutorials tied to the creator's expertise; Search-acquired)", hero: "15-20% (milestones, collabs, high-production pieces)"}
+    cadence: {solo: "1-2 long-form + 3-5 Shorts/week (12+/month total); alternate high-effort tutorials with low-effort talking head/BTS", team: "2-3 long-form + 5-7 Shorts/week; delegate editing entirely, one interview/collab per month", shorts: "Capture daily moments, repurpose key lessons", length: "8-15 min talking head/tutorials; vlogs 12-20 min"}
+    titles:
+      count: 10
+      rules: ["Always feature 'I' or 'My' -- the creator is the lens", "Front-load the emotional hook within 40 characters"]
+      examples: ["How I [ACHIEVED RESULT] In [TIMEFRAME] (And You Can Too)", "The Truth About [TOPIC] Nobody Tells You", "What [NUMBER] Years Of [SKILL] Taught Me About [BIGGER TOPIC]"]
+    thumbnails: {anchor: "Creator's face as the consistent anchor -- same face, varying expression and context", visual: "Before/after or transformation imagery (workspace, physique, dashboard)", text: "2-4 words max; the face does the selling", brand: "Signature colour or style element across all thumbnails", context: "Lifestyle cues (studio, office, travel, stage) signal the aspirational identity", avoid: "Generic stock imagery, inconsistent styles, hiding the creator's face", note: "Organise into 5-10 video playlists by format/topic for the 40% watch-time increase"}
+    hook: {primary: "Story-Open -- a personal moment that grounds the video in lived experience ('Six months ago, I was [SITUATION]...')", secondary: "Problem-Agitation -- a pain the audience shares with the creator", window: "5-10 seconds of story or personal stake, then a 10-15 second 'here's what this video gives you' promise", note: "Be vulnerable and specific, not clickbaity -- the audience already trusts the creator"}
+    monetisation: ["External funnels (courses, coaching, consulting -- the primary business model; 5K subs + $200 course = $5K-15K/month)", "Brand deals (premium rates from audience trust; $1K-1.5K/video at 5K-15K views; 3-6 month deals beat one-offs)", "Memberships (community access, exclusive Q&A, early content at $4.99-14.99; or Patreon/Skool to keep 90%+)", "AdSense (secondary; $5-25 RPM by topic mix)", "Shopping affiliate (tools, books, gear the creator actually uses)", "Super Chat/Thanks (live sessions, AMAs, launch events)", "Shorts ad share (awareness and email-list growth, not revenue)"]
+    trajectory: "500 subs M1-3 (20-30 videos across 2-3 formats; build the list from day 1) -> 1K M3-6 (memberships on, list 200-500, first collabs) -> 5K M6-12 (AdSense, first digital product soft-launch, list 500-2K) -> 25K M12-20 (brand deals, $2K-10K/month course/coaching, list 2K-10K) -> 100K M20-36 ($10K-30K/month, multiple streams, list 10K-30K). Monetises earlier than entertainment because off-platform revenue needs no YPP."
+    failures: ["Identity scatter -- too many topics, no positioning", "Ignoring the email list -- YouTube becomes the whole business", "Perfectionism paralysis -- publishing frequency drops below 8/month"]
+
+  shorts_first:
+    one_liner: "Primarily vertical short-form (<60 seconds) -- rapid-fire publishing, completion-rate optimised"
+    dna: >
+      A completion-rate machine inside a swipe-driven feed. The algorithm is fundamentally
+      different from long-form: the primary signal is Viewed vs Swiped Away (target 75%+
+      Viewed), then completion rate (70%+ good, 90%+ exceptional), then likes, comments,
+      and shares. Sweet spots are 13 seconds (highest completion) and 50-60 seconds
+      (highest revenue per view). RPM is harsh at $0.01-0.07, and one licensed music track
+      forces a 50% revenue share. The September 2025 freshness shift means a 28-30 day
+      window determines most distribution. Prioritises volume and velocity over polish.
+    traffic_mix: "Shorts Feed ~75% + Browse ~10% + Suggested ~10% + Search ~5%"
+    deltas:
+      - "The long-form bridge is where the money is: publish 1-2 long-form videos per week by 5K subs and tease them in Shorts end-cards; long-form RPM runs 10-100x Shorts RPM"
+      - "Music licensing is a direct revenue drain -- use original audio or royalty-free music on at least 50% of Shorts, saving licensed audio for trend-riding Hero content where virality justifies the split"
+      - "Build a 2-week buffer and batch-film 20-30 Shorts in one session; a 2-week break resets momentum and 2-3 weeks of rebuilding follow"
+    mix: {hub: "50-60% (recurring formats with a signature style -- pattern recognition drives repeat viewership)", hero: "25-30% (trend-riding, challenges, duets, reaction hooks)", help: "10-20% (quick tips, micro-tutorials)"}
+    cadence: {solo: "1-3 Shorts/day (7-21/week, 30-90/month); batch-film 5-10 in a single session -- volume is non-negotiable", team: "2-4 Shorts/day (14-28/week); dedicated editor enables same-day trend turnaround", length: "13s for max completion, 50-60s for max revenue per view; mix both and avoid the 30-45s dead zone", posting: "Peak hours for the audience, typically 12-3 PM and 7-10 PM local"}
+    titles:
+      count: 10
+      rules: ["Under 40 characters (truncation at ~40)", "3-5 hashtags in the description, not the title", "Matters less than long-form -- most viewers never see them; they serve Search and topical classification"]
+      examples: ["[TOPIC] In [NUMBER] Seconds", "POV: You [RELATABLE SITUATION]", "Rating [THINGS] From 1-10 (Part [NUMBER])"]
+    thumbnails: {feed: "YouTube auto-selects the frame for the Shorts feed -- custom thumbnails only show on the channel page and Search", first_frame: "Design the first frame as the hook; it IS the thumbnail in the feed", text: "Bold, centred, readable at small size -- this is what stops the scroll", colors: "High contrast and bright to compete against rapid swiping", face: "Close-up with expression if the format includes the creator", custom: "On the channel page, use consistent series branding with episode numbers for binge-ability"}
+    hook: {primary: "Curiosity-Gap -- the first 1-2 seconds create an irresistible question; the viewer must feel they'll miss something by swiping", secondary: "Shock/Contradiction -- a visual or statement that violates expectations, mid-action, no preamble", window: "Viewed vs Swiped Away is decided in the first 1-3 seconds; no intros, no logos, no 'hey guys'", question: "The hook must answer: 'Why should I NOT swipe right now?'"}
+    monetisation: ["External funnels (Shorts RPM is too low for primary revenue; 100K-sub channel can build a 10K email list in months)", "Brand deals (per-video, not per-view; 50K-100K subs = $500-2K per sponsored Short)", "Shorts ad share ($0.01-0.07/1K engaged views, finance up to $0.30; 1M views/month = $10-70; keep 100% by avoiding licensed music)", "Shopping affiliate (quick showcases and 'things I use' convert for lifestyle, tech, beauty)", "Long-form AdSense (the bridge strategy -- 1-2 long-form/week; RPM 10-100x Shorts)", "Memberships ($0.99-4.99/month at 50K+ subs; YouTube takes 30%)", "Super Chat/Thanks (minimal relevance unless doing live content)"]
+    trajectory: "0-500 subs W1-4 (30-60 Shorts, test 3-5 formats, start completion tracking, 1-2 break 10K views) -> 500-1K W4-8 (3M Shorts views in 90 days, enable memberships, signature format found) -> 1K-10K M2-4 (viral hit 500K-1M+, start the long-form bridge at 1/week) -> 10K-100K M4-8 (multiple 1M+ Shorts, brand deal inquiries) -> 100K-500K M8-18 (full stack: long-form $3K-10K/month, Shorts deals $2K-5K/month). Nonlinear and volatile -- 100K subs in 3-6 months is achievable."
+    failures: ["No long-form bridge -- big but broke at $0.01-0.07 RPM", "Music licensing revenue drain -- each licensed track halves the share", "Ignoring the freshness window -- a break collapses reach for 2-3 weeks"]
+
